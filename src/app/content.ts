@@ -73,6 +73,11 @@ export const demos: Demo[] = [
     description: 'Order emails merged from approved templates',
     url: 'demos/on-demand-email-system/',
   },
+  {
+    title: 'Task Management System',
+    description: 'Claim, work and hand off workflow tasks across teams',
+    url: 'demos/task-list/',
+  },
 ];
 
 /** A full screenshot that opens in the lightbox. */
@@ -299,6 +304,14 @@ export const apps: InternalApp[] = [
       'Staff pick an order and an approved template, and the email fills in the customer and order details before it’s sent. Editors build and manage the templates themselves, and every sent email is logged against its order.',
     tags: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Zod', 'REST APIs'],
     demoUrl: 'demos/on-demand-email-system/',
+  },
+  {
+    eyebrow: 'Workflow',
+    title: 'Task Management System',
+    description:
+      'Replaces the legacy BPM task list for 500+ people in Accounting, Finance and Logistics. Staff claim work from their team queue, open several tasks side by side in tabs, leave notes, and release or reassign what they can’t finish. Sign-in runs through a server-side session, so the browser never holds a token.',
+    tags: ['Angular', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Azure AD', 'Microsoft Graph', 'REST APIs'],
+    demoUrl: 'demos/task-list/',
   },
 ];
 
