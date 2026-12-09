@@ -27,7 +27,7 @@
           aria-controls="case-menu"
           (click)="toggleMenu('cases')"
         >
-          Case studies
+          Case Studies
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         @if (openMenu() === 'cases') {
@@ -52,6 +52,36 @@
       </div>
       <div class="nav-menu" (keydown.escape)="closeMenu(true)">
         <button
+          #sitesButton
+          type="button"
+          class="nav-menu-button"
+          [attr.aria-expanded]="openMenu() === 'sites'"
+          aria-controls="site-menu"
+          (click)="toggleMenu('sites')"
+        >
+          Public Sites
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        @if (openMenu() === 'sites') {
+          <ul id="site-menu" class="nav-dropdown nav-dropdown--end nav-dropdown--narrow">
+            @for (site of publicSites; track site.url) {
+              <li>
+                <a [href]="site.url" target="_blank" rel="noopener" (click)="closeMenu()">
+                  <span class="nav-dropdown-text">
+                    <span class="nav-dropdown-title">
+                      {{ site.title }}
+                      <span class="visually-hidden">(opens in a new tab)</span>
+                    </span>
+                    <span class="nav-dropdown-sub is-domain">{{ site.domain }}</span>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      <div class="nav-menu" (keydown.escape)="closeMenu(true)">
+        <button
           #demosButton
           type="button"
           class="nav-menu-button"
@@ -59,7 +89,7 @@
           aria-controls="demo-menu"
           (click)="toggleMenu('demos')"
         >
-          Live demos
+          Internal Apps (Demo)
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         @if (openMenu() === 'demos') {

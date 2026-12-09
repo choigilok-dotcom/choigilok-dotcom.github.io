@@ -2,10 +2,10 @@ import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { caseStudies, demos, profile } from './content';
+import { caseStudies, demos, profile, webWork } from './content';
 
 /** The header's dropdown menus. */
-type MenuId = 'cases' | 'demos';
+type MenuId = 'cases' | 'demos' | 'sites';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
@@ -21,14 +21,17 @@ export class App {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly casesButton = viewChild<ElementRef<HTMLButtonElement>>('casesButton');
   private readonly demosButton = viewChild<ElementRef<HTMLButtonElement>>('demosButton');
+  private readonly sitesButton = viewChild<ElementRef<HTMLButtonElement>>('sitesButton');
 
   protected readonly name = profile.name;
   protected readonly role = profile.role;
   protected readonly year = new Date().getFullYear();
   protected readonly caseStudies = caseStudies;
   protected readonly demos = demos;
+  /** Public websites (MAS, IAS), in their own header menu. */
+  protected readonly publicSites = webWork.filter((w) => w.url && w.domain);
 
-  /* ---------- Header dropdowns (Case studies, Live demos) ---------- */
+  /* ---------- Header dropdowns (Case studies, Internal apps, Public sites) ---------- */
 
   /** Which dropdown is open; only one at a time. */
   protected readonly openMenu = signal<MenuId | null>(null);
@@ -51,7 +54,8 @@ export class App {
     if (!id) return;
     this.openMenu.set(null);
     if (!returnFocus) return;
-    const button = id === 'cases' ? this.casesButton() : this.demosButton();
+    const buttons = { cases: this.casesButton, demos: this.demosButton, sites: this.sitesButton };
+    const button = buttons[id]();
     button?.nativeElement.focus();
   }
 

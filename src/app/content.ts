@@ -860,7 +860,7 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'design-system',
     number: '03',
-    title: 'A design system for internal applications',
+    title: 'Design System — one shared system behind 10+ internal apps',
     name: 'Design System',
     heading: 'A design system for internal applications',
     meta: 'Design system · Angular · Claude AI',

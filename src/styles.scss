@@ -491,6 +491,12 @@ h2 {
   right: -16px;
 }
 
+/* Short entries (site name and address): fit the content instead of the full 340px. */
+.nav-dropdown--narrow {
+  width: max-content;
+  min-width: 220px;
+}
+
 /* Arrow-out-of-box icon on links that open in a new tab */
 .external-icon {
   width: 13px;
@@ -513,6 +519,11 @@ h2 {
   &::first-letter {
     text-transform: uppercase;
   }
+
+  /* Web addresses stay lowercase. */
+  &.is-domain::first-letter {
+    text-transform: none;
+  }
 }
 
 .cs-hero {
@@ -531,27 +542,6 @@ h2 {
   }
 }
 
-.back-link {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--nav);
-
-  &:hover {
-    color: var(--ink);
-  }
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
-}
 
 .cs-heading {
   white-space: pre-line;
@@ -945,21 +935,6 @@ h2 {
   padding-bottom: 32px;
 }
 
-.cs-end {
-  padding-top: 48px;
-  padding-bottom: 96px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-
-  p {
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 600;
-  }
-}
 
 /* Case study parts: before/after, audit, prototypes */
 
@@ -1675,7 +1650,8 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-bottom: 32px;
+  /* Last thing on the page, so it keeps space above the footer. */
+  padding-bottom: 80px;
 }
 
 .job-role {
