@@ -25,7 +25,6 @@ export class App {
 
   protected readonly name = profile.name;
   protected readonly role = profile.role;
-  protected readonly year = new Date().getFullYear();
   protected readonly caseStudies = caseStudies;
   protected readonly demos = demos;
   /** Public websites (MAS, IAS), in their own header menu. */

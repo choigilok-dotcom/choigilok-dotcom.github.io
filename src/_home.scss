@@ -450,9 +450,13 @@
       max-width: 22ch;
     }
 
+    /* A heading with a set line break already controls its own lines. */
+    h2:has(br) {
+      max-width: none;
+    }
+
     > p:not(.label) {
       color: var(--muted);
-      max-width: 40rem;
     }
   }
 
@@ -1002,6 +1006,9 @@
   /* ---------- Education ---------- */
 
   .edu {
+    /* Last section on the page: a little room at the bottom. */
+    padding-bottom: 2rem;
+
     ol {
       list-style: none;
       margin: 0;
@@ -1014,6 +1021,16 @@
       gap: 1.25rem;
       padding: 1.25rem 0;
       border-bottom: 1px solid var(--line);
+    }
+
+    /* No line above the list, so the first degree starts level with the heading. */
+    li:first-child {
+      padding-top: 0;
+    }
+
+    /* Lines only between degrees, none below the last. */
+    li:last-child {
+      border-bottom: 0;
     }
 
     time {
