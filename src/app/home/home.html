@@ -2,23 +2,50 @@
   <!-- HERO -->
   <section id="top" class="h-hero" aria-labelledby="hero-title">
     <div>
-      <p class="h-status"><span class="dot" aria-hidden="true"></span>Open to new opportunities · {{ location }}</p>
-      <h1 id="hero-title">I design and build enterprise apps people <em>rely on every&nbsp;day.</em></h1>
+      <h1 id="hero-title">
+        I design and build enterprise apps people <em>rely on every&nbsp;day.</em>
+      </h1>
       <p class="h-lede">
         UX Engineer and front-end developer with <strong>15 years</strong> of experience and a
         <strong>Ph.D. in Information Science</strong>. At OMSC I’ve led front-end work on
-        <strong>50+ internal applications</strong>, three company intranets, a company-wide design system, two public
-        websites and five-plus corporate blogs.
+        <strong>50+ internal applications</strong>, three company intranets, a company-wide design
+        system, two public websites and five-plus corporate blogs.
       </p>
       <div class="actions">
-        <a class="btn btn-dark" [href]="'mailto:' + email">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-          Email me
+        <a class="pill" [href]="'mailto:' + email">
+          <span class="pill-icon pill-mail" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </span>
+          Email
+          <span class="pill-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </span>
         </a>
-        <a class="btn btn-outline" [href]="linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-outline" [href]="resumeUrl" download>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>
-          Résumé (PDF)
+        <a class="pill" [href]="linkedinUrl" target="_blank" rel="noopener">
+          <span class="pill-icon pill-linkedin" aria-hidden="true">
+            <svg class="solid" viewBox="0 0 24 24">
+              <rect x="4.5" y="9.5" width="3.4" height="9.5" />
+              <circle cx="6.2" cy="5.9" r="2" />
+              <path
+                d="M10.4 9.5h3.2v1.4c.5-.9 1.7-1.7 3.3-1.7 2.6 0 3.6 1.6 3.6 4.4V19h-3.4v-4.8c0-1.2-.3-2.1-1.5-2.1-1.3 0-1.8.9-1.8 2.1V19h-3.4z"
+              />
+            </svg>
+          </span>
+          LinkedIn
+          <span class="pill-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </span>
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+        <a class="pill" [href]="resumeUrl" download>
+          <span class="pill-icon pill-pdf" aria-hidden="true">PDF</span>
+          Résumé<span class="visually-hidden"> (PDF)</span>
+          <span class="pill-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 5v11m0 0-4.5-4.5M12 16l4.5-4.5M6 19.5h12" /></svg>
+          </span>
         </a>
       </div>
     </div>
@@ -26,7 +53,10 @@
     <figure class="h-shot">
       <div class="frame">
         <div class="frame-bar" aria-hidden="true">
-          <i></i><i></i><i></i><span class="mono">Document Management System · redesigned &amp; rebuilt in Angular</span>
+          <i></i><i></i><i></i
+          ><span class="mono"
+            >Document Management System · redesigned &amp; rebuilt in Angular</span
+          >
         </div>
         <div class="frame-img">
           <img
@@ -36,13 +66,18 @@
             alt="The redesigned Document Management System: a filter sidebar of document types with counts on the left, review-state tabs and a single flat table of documents on the right."
           />
           @for (pin of pins; track pin.text; let i = $index) {
-            <span class="pin" [style.left.%]="pin.x" [style.top.%]="pin.y" aria-hidden="true">{{ i + 1 }}</span>
+            <span class="pin" [style.left.%]="pin.x" [style.top.%]="pin.y" aria-hidden="true">{{
+              i + 1
+            }}</span>
           }
         </div>
       </div>
       <ol class="legend">
         @for (pin of pins; track pin.text; let i = $index) {
-          <li><span aria-hidden="true">{{ i + 1 }}</span>{{ pin.text }}</li>
+          <li>
+            <span aria-hidden="true">{{ i + 1 }}</span
+            >{{ pin.text }}
+          </li>
         }
       </ol>
     </figure>
@@ -50,7 +85,10 @@
 
   <ul class="h-stats">
     @for (stat of heroStats; track stat.label) {
-      <li><b>{{ stat.value }}</b><span>{{ stat.label }}</span></li>
+      <li>
+        <b>{{ stat.value }}</b
+        ><span>{{ stat.label }}</span>
+      </li>
     }
   </ul>
 
@@ -71,7 +109,9 @@
         </div>
         <div class="steps">
           <div class="was">
-            <h4>Before <span>{{ featured.task.beforeNote }}</span></h4>
+            <h4>
+              Before <span>{{ featured.task.beforeNote }}</span>
+            </h4>
             <p class="count">{{ featured.task.before.length }}+ <small>steps</small></p>
             <ol>
               @for (s of featured.task.before; track s; let i = $index) {
@@ -80,7 +120,9 @@
             </ol>
           </div>
           <div class="now">
-            <h4>After <span>{{ featured.task.afterNote }}</span></h4>
+            <h4>
+              After <span>{{ featured.task.afterNote }}</span>
+            </h4>
             <p class="count">{{ featured.task.after.length }} <small>steps</small></p>
             <ol>
               @for (s of featured.task.after; track s) {
@@ -91,34 +133,68 @@
         </div>
       </div>
       <div class="compare">
-        @for (shot of [featured.compare.before, featured.compare.after]; track shot.src; let first = $first) {
+        @for (shot of compareShots; track shot.src; let first = $first; let i = $index) {
           <figure>
-            <img [src]="shot.src" [width]="shot.width" [height]="shot.height" loading="lazy" [alt]="shot.caption" />
+            <button
+              type="button"
+              class="zoom"
+              (click)="openShot(compareShots, i)"
+              [attr.aria-label]="'Enlarge ' + shot.label + ' screenshot'"
+            >
+              <img
+                [src]="shot.src"
+                [width]="shot.width"
+                [height]="shot.height"
+                loading="lazy"
+                [alt]="shot.caption"
+              />
+            </button>
             <figcaption>
-              <span class="ba" [class.ba-after]="!first">{{ shot.label }}</span>{{ shot.caption }}
+              <span class="ba" [class.ba-after]="!first">{{ shot.label }}</span
+              >{{ shot.caption }}
             </figcaption>
           </figure>
         }
       </div>
       <div class="results">
         @for (r of featured.results; track r.label) {
-          <div><b>{{ r.value }}</b><span>{{ r.label }}</span></div>
+          <div>
+            <b>{{ r.value }}</b
+            ><span>{{ r.label }}</span>
+          </div>
         }
-        <a class="btn btn-dark" [routerLink]="['/case-studies', featured.id]">Read case study →</a>
+        <a class="btn btn-accent" [routerLink]="['/case-studies', featured.id]"
+          >Read more<span class="visually-hidden">: {{ featured.heading }}</span> →</a
+        >
       </div>
     </article>
 
     <div class="cases">
       @for (c of caseCards; track c.id; let i = $index) {
-        <a class="case-card" [routerLink]="['/case-studies', c.id]">
-          <div class="card-shot">
-            <img [src]="c.shot.src" [width]="c.shot.width" [height]="c.shot.height" loading="lazy" [alt]="c.shot.alt" />
-          </div>
-          <p class="label"><b>{{ i + 2 }}) Case study</b></p>
+        <article class="case-card">
+          <button
+            type="button"
+            class="zoom card-shot"
+            (click)="openShot([c.shot])"
+            [attr.aria-label]="'Enlarge ' + c.shot.label + ' screenshot'"
+          >
+            <img
+              [src]="c.shot.src"
+              [width]="c.shot.width"
+              [height]="c.shot.height"
+              loading="lazy"
+              [alt]="c.shot.alt"
+            />
+          </button>
+          <p class="label">
+            <b>{{ i + 2 }}) Case study</b>
+          </p>
           <h3>{{ c.title }}</h3>
           <p>{{ c.text }}</p>
-          <span class="more">Read case study →</span>
-        </a>
+          <a class="btn btn-accent" [routerLink]="['/case-studies', c.id]"
+            >Read more<span class="visually-hidden">: {{ c.title }}</span> →</a
+          >
+        </article>
       }
     </div>
   </section>
@@ -132,13 +208,14 @@
       <div class="bio">
         <h2 id="ap-title">Where design meets code</h2>
         <p>
-          I come from research. I hold a <strong>Ph.D. in Information Science</strong>, trained in usability evaluation
-          and information architecture, and I still design from evidence, not opinion.
+          I come from research. I hold a <strong>Ph.D. in Information Science</strong>, trained in
+          usability evaluation and information architecture, and I still design from evidence, not
+          opinion.
         </p>
         <p>
           I prototype fast, test with real users, then ship what I designed into production.
-          <strong>The person who designs the system is the person who ships it</strong>, so nothing gets lost between
-          the mockup and the code.
+          <strong>The person who designs the system is the person who ships it</strong>, so nothing
+          gets lost between the mockup and the code.
         </p>
       </div>
       <ol class="loop">
@@ -157,35 +234,85 @@
     <div class="h-head">
       <p class="label"><b>3.</b>Selected work</p>
       <h2 id="work-title">Websites, intranets and the tools that run the business</h2>
-      <p>The company’s public and internal web presence, designed, built and maintained end to end.</p>
+      <p>
+        The company’s public and internal web presence, designed, built and maintained end to end.
+      </p>
     </div>
 
     <div class="sites">
-      @for (w of webWork; track w.title) {
-        <article class="site" [class.site-shot]="w.screenshot">
-          @if (w.screenshot) {
-            <a class="site-frame" [href]="w.url" target="_blank" rel="noopener">
-              <div class="frame-bar" aria-hidden="true">
-                <i></i><i></i><i></i><span class="mono">{{ w.domain }} ↗</span>
-              </div>
-              <img
-                [src]="w.screenshot"
-                width="1440"
-                height="900"
-                loading="lazy"
-                [alt]="'Visit ' + w.domain + ' (opens in a new tab)'"
-              />
-            </a>
-          }
+      @for (w of publicSites; track w.title) {
+        <article class="site">
+          <a class="site-frame" [href]="w.url" target="_blank" rel="noopener">
+            <div class="frame-bar" aria-hidden="true">
+              <i></i><i></i><i></i><span class="mono">{{ w.domain }} ↗</span>
+            </div>
+            <img
+              [src]="w.screenshot"
+              width="1440"
+              height="900"
+              loading="lazy"
+              [alt]="'Visit ' + w.domain + ' (opens in a new tab)'"
+            />
+          </a>
           <div class="site-body">
-            <p class="label"><b>{{ w.kind }}</b></p>
+            <p class="label">
+              <b>{{ w.kind }}</b>
+            </p>
             <h3>{{ w.title }}</h3>
             <p>{{ w.description }}</p>
-            <div class="pills">
-              @for (s of w.stack; track s) {
-                <span>{{ s }}</span>
-              }
-            </div>
+            @if (w.stack.length) {
+              <div class="pills">
+                @for (s of w.stack; track s) {
+                  <span>{{ s }}</span>
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+
+      @for (w of otherSites; track w.title) {
+        <article class="site">
+          <div class="site-body">
+            <p class="label">
+              <b>{{ w.kind }}</b>
+            </p>
+            <h3>{{ w.title }}</h3>
+            <p>{{ w.description }}</p>
+            @if (w.platforms) {
+              <div class="pills">
+                @for (p of w.platforms; track p) {
+                  <span>{{ p }}</span>
+                }
+              </div>
+            }
+            @if (w.links) {
+              <ul class="tiles">
+                @for (l of w.links; track l.url) {
+                  <li>
+                    <a class="tile tile-link" [href]="l.url" target="_blank" rel="noopener">
+                      <span class="tile-shot">
+                        <img [src]="l.thumb" width="720" height="450" loading="lazy" alt="" />
+                      </span>
+                      <span class="tile-text">
+                        <span class="tile-name"
+                          >{{ l.label }} <span aria-hidden="true">↗</span></span
+                        >
+                        <span class="tile-sub">{{ l.domain }}</span>
+                      </span>
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+            @if (w.stack.length) {
+              <div class="pills">
+                @for (s of w.stack; track s) {
+                  <span>{{ s }}</span>
+                }
+              </div>
+            }
           </div>
         </article>
       }
@@ -196,9 +323,9 @@
       <div class="big">
         <b>50+</b>
         <p>
-          <strong>Internal applications, owned from research to front end</strong>For operations, finance, sales,
-          and document workflows, I follow the whole process through: researching user needs, prototyping the
-          app, and building the front end they use every day.
+          <strong>Internal applications, owned from research to front end</strong>For operations,
+          finance, sales, and document workflows, I follow the whole process through: researching
+          user needs, prototyping the app, and building the front end they use every day.
         </p>
         <div class="big-apps">
           <p class="big-apps-title">Built on my design system</p>
@@ -212,7 +339,9 @@
       <div class="app-cards">
         @for (app of apps; track app.title) {
           <div class="app">
-            <p class="label"><b>{{ app.eyebrow }}</b></p>
+            <p class="label">
+              <b>{{ app.eyebrow }}</b>
+            </p>
             <h3>{{ app.title }}</h3>
             <p>{{ app.description }}</p>
             <div class="pills">
@@ -221,10 +350,14 @@
               }
             </div>
             @if (app.demoUrl) {
-              <a class="app-demo" [href]="app.demoUrl" target="_blank" rel="noopener">
-                Try the live demo
-                <svg class="external-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
-                <span class="visually-hidden">(opens in a new tab)</span>
+              <a
+                class="btn btn-accent app-demo"
+                [href]="app.demoUrl"
+                target="_blank"
+                rel="noopener"
+              >
+                Live demo<span class="visually-hidden">: {{ app.title }} (opens in a new tab)</span>
+                ↗
               </a>
             }
           </div>
@@ -280,17 +413,56 @@
       </ol>
     </div>
   </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="cta" aria-labelledby="cta-title">
-    <div>
-      <h2 id="cta-title">Let’s build something people actually use.</h2>
-      <p>Hiring for front-end or UX engineering? I’d love to hear what you’re working on.</p>
-    </div>
-    <div class="actions">
-      <a class="btn btn-light" [href]="'mailto:' + email">Email me</a>
-      <a class="btn btn-ghost" [href]="linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" [href]="resumeUrl" download>Résumé</a>
-    </div>
-  </section>
 </div>
+
+<dialog
+  #lightbox
+  class="lightbox"
+  aria-label="Screenshot viewer"
+  (keydown)="onLightboxKey($event)"
+  (click)="onLightboxClick($event)"
+>
+  @if (lightboxShot(); as shot) {
+    <figure class="lightbox-figure">
+      <img
+        [src]="shot.src"
+        [alt]="shot.label + ': ' + shot.caption"
+        [width]="shot.width"
+        [height]="shot.height"
+      />
+      <figcaption>
+        <strong>{{ shot.label }}</strong>
+        <span>{{ shot.caption }}</span>
+      </figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      @if (lightboxShots().length > 1) {
+        <button
+          type="button"
+          class="lightbox-btn"
+          (click)="stepShot(-1)"
+          aria-label="Previous screenshot"
+        >
+          ‹
+        </button>
+        <span class="lightbox-count">{{ lightboxIndex() + 1 }} / {{ lightboxShots().length }}</span>
+        <button
+          type="button"
+          class="lightbox-btn"
+          (click)="stepShot(1)"
+          aria-label="Next screenshot"
+        >
+          ›
+        </button>
+      }
+      <button
+        type="button"
+        class="lightbox-btn lightbox-close"
+        (click)="closeShot()"
+        aria-label="Close"
+      >
+        ✕
+      </button>
+    </div>
+  }
+</dialog>

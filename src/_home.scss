@@ -82,17 +82,93 @@
     }
   }
 
+  /* A strip of three blog thumbnail tiles. */
+  .tiles {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tile {
+    display: grid;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .tile-shot {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  .tile-text {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .tile-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .tile-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tile-link {
+    .tile-shot {
+      transition: box-shadow 0.15s;
+    }
+
+    &:hover {
+      .tile-shot {
+        box-shadow: 0 6px 20px rgba(17, 20, 24, 0.22);
+      }
+
+      .tile-name {
+        color: var(--accent);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+  }
+
   /* ---------- Hero ---------- */
 
   .h-hero {
-    padding-block: 4.5rem 3.5rem;
+    padding-block: 2.5rem 3.5rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 3.5rem;
     align-items: center;
 
     h1 {
-      font-size: clamp(2.4rem, 4.6vw, 3.7rem);
+      font-size: clamp(2rem, 3.4vw, 2.9rem);
       font-weight: 600;
       color: #4a4642;
       /* Fill lines normally; balance split this headline unevenly ("build" alone). */
@@ -114,26 +190,92 @@
       }
     }
 
+    /* Equal-width pills: every column is as wide as the widest pill. */
     .actions {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
       gap: 0.6rem;
       margin-top: 2rem;
     }
   }
 
-  .h-status {
+  /* Dark pill: colored icon dot, label, and an arrow in a ring for what happens next. */
+  a.pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 1.5rem;
+    gap: 0.6rem;
+    padding: 5px 6px 5px 5px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: box-shadow 0.15s;
 
-    .dot {
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 50%;
-      background: #1f9d55;
-      box-shadow: 0 0 0 4px color-mix(in srgb, #1f9d55 22%, transparent);
+    &:hover {
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(17, 20, 24, 0.25);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 999px;
+    }
+  }
+
+  .pill-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff;
+    flex-shrink: 0;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    svg.solid {
+      fill: currentColor;
+      stroke: none;
+    }
+  }
+
+  .pill-mail {
+    background: var(--mark);
+  }
+
+  .pill-linkedin {
+    background: #2f5d94;
+  }
+
+  .pill-pdf {
+    background: #b4353a;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .pill-arrow {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    flex-shrink: 0;
+
+    svg {
+      width: 15px;
+      height: 15px;
     }
   }
 
@@ -418,6 +560,25 @@
     }
   }
 
+  /* A screenshot that is a button: opens it large in the lightbox.
+     Hover shows a soft shadow; the image never moves. */
+  .zoom {
+    all: unset;
+    display: block;
+    cursor: zoom-in;
+    border-radius: 6px;
+    transition: box-shadow 0.15s;
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(17, 20, 24, 0.22);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+  }
+
   .compare {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -515,17 +676,9 @@
     border-radius: 16px;
     padding: 2rem;
     display: grid;
+    /* Screenshot, label, title, text (takes spare height), button */
+    grid-template-rows: auto auto auto 1fr auto;
     gap: 1rem;
-    align-content: start;
-    text-decoration: none;
-    transition:
-      border-color 0.15s,
-      transform 0.15s;
-
-    &:hover {
-      border-color: var(--ink);
-      transform: translateY(-2px);
-    }
 
     h3 {
       font-size: 1.5rem;
@@ -536,10 +689,9 @@
       color: var(--muted);
     }
 
-    .more {
-      font-weight: 600;
-      color: var(--accent);
-      font-size: 0.95rem;
+    /* Pinned to the bottom so the buttons of side-by-side cards line up. */
+    .btn {
+      justify-self: start;
       margin-top: 0.25rem;
     }
   }
@@ -584,7 +736,6 @@
     padding: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--line);
 
     li {
       padding: 1.5rem 1.5rem 1.5rem 0;
@@ -592,6 +743,11 @@
       display: grid;
       gap: 0.4rem;
       align-content: start;
+    }
+
+    /* Only inner dividers: no line above the first row or below the last. */
+    li:nth-last-child(-n + 2) {
+      border-bottom: 0;
     }
 
     li:nth-child(even) {
@@ -624,8 +780,8 @@
     border: 1px solid var(--line);
     border-radius: 16px;
     overflow: hidden;
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
 
     h3 {
       font-size: 1.35rem;
@@ -639,10 +795,11 @@
   }
 
   .site-body {
+    flex: 1;
     padding: 1.6rem;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 0.75rem;
-    align-content: start;
   }
 
   /* Screenshot in a browser frame; the whole frame links to the live site. */
@@ -654,13 +811,10 @@
     overflow: hidden;
     background: var(--surface);
     text-decoration: none;
-    transition:
-      border-color 0.15s,
-      transform 0.15s;
+    transition: box-shadow 0.15s;
 
     &:hover {
-      border-color: var(--ink);
-      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(17, 20, 24, 0.22);
 
       .frame-bar span {
         color: var(--accent);
@@ -780,26 +934,10 @@
       font-size: 0.95rem;
     }
 
-    /* Pinned to the bottom of the card */
+    /* Orange button, pinned to the bottom of the card */
     .app-demo {
       align-self: flex-start;
       margin-top: auto;
-      padding-top: 0.3rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--accent);
-      text-decoration: none;
-
-      &:hover {
-        color: var(--accent-hover);
-        text-decoration: underline;
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-        border-radius: 4px;
-      }
     }
   }
 
@@ -903,37 +1041,6 @@
     }
   }
 
-  /* ---------- Contact ---------- */
-
-  .cta {
-    margin: 3.5rem 0 3rem;
-    background: var(--panel);
-    color: var(--panel-ink);
-    border-radius: 20px;
-    padding: clamp(2rem, 5vw, 4rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2rem;
-    align-items: end;
-
-    h2 {
-      font-size: clamp(2rem, 4.4vw, 3.4rem);
-      font-weight: 800;
-      max-width: 16ch;
-    }
-
-    p {
-      color: var(--panel-muted);
-      margin-top: 1rem;
-      max-width: 34rem;
-    }
-
-    .actions {
-      gap: 0.6rem;
-      justify-content: flex-end;
-    }
-  }
-
   /* ---------- Responsive ---------- */
 
   @media (max-width: 960px) {
@@ -945,7 +1052,7 @@
     }
 
     .h-hero {
-      padding-top: 3rem;
+      padding-top: 2rem;
     }
 
     .results {
@@ -972,6 +1079,11 @@
   }
 
   @media (max-width: 680px) {
+    /* Pills stack, still sharing one width. */
+    .h-hero .actions {
+      grid-auto-flow: row;
+    }
+
     .h-stats {
       grid-template-columns: 1fr 1fr;
 
@@ -999,6 +1111,16 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
+    .tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tile {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.9rem;
+    }
+
     .tk {
       padding: 1.5rem;
     }
@@ -1008,16 +1130,13 @@
       border-left: 0;
     }
 
-    .compare figure {
-      padding: 1rem;
+    /* One column: the third step needs its divider back. */
+    .loop li:nth-last-child(2) {
+      border-bottom: 1px solid var(--line);
     }
 
-    .cta {
-      grid-template-columns: minmax(0, 1fr);
-
-      .actions {
-        justify-content: flex-start;
-      }
+    .compare figure {
+      padding: 1rem;
     }
 
     .h-section {

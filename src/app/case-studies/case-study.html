@@ -1,149 +1,194 @@
 @if (cs(); as cs) {
-<section class="container cs-hero">
-  <a class="back-link" routerLink="/" fragment="case-studies">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>
-    All case studies
-  </a>
-  <div class="cs-hero-top">
-    <span class="eyebrow">
-      Case study {{ cs.number }}
-      @if (cs.heading) {
-        · {{ cs.name ?? cs.title.split(' — ')[0] }}
-      }
-    </span>
-    @if (cs.status) {
-      <span class="case-status">{{ cs.status }}</span>
-    }
-  </div>
-  <h1 [class.cs-heading]="cs.heading">{{ cs.heading ?? cs.title }}</h1>
-  @if (cs.keyChange; as kc) {
-    <div class="cs-intro">
-      <p class="lead">{{ cs.lede ?? cs.summary }}</p>
-      <aside class="key-change" aria-labelledby="key-change-label">
-        <span class="kicker key-change-label" id="key-change-label">
-          <span class="key-change-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2.3h6c0-1.1.4-1.8 1-2.3A7 7 0 0 0 12 2z" /></svg>
-          </span>
-          Core UX change
-        </span>
-        <p><strong>{{ kc.lead }}</strong> {{ kc.text }}</p>
-        <a [routerLink]="[]" fragment="screen-1">{{ kc.link }}</a>
-      </aside>
-    </div>
-  } @else {
-    <p class="lead lead-box">{{ cs.lede ?? cs.summary }}</p>
-  }
-  @if (cs.facts?.length) {
-    <dl class="cs-facts">
-      @for (f of cs.facts; track f.label) {
-        <div>
-          <dt class="kicker">{{ f.label }}</dt>
-          <dd>{{ f.value }}</dd>
-        </div>
-      }
-    </dl>
-  } @else if (!cs.heading) {
-    <span class="case-meta">{{ cs.meta }}</span>
-  }
-  @if (cs.context; as ctx) {
-    <div class="cs-stages">
-      <p class="cs-stages-intro">{{ ctx.stagesIntro }}</p>
-      <ol class="stages">
-        @for (stage of ctx.stages; track stage.title; let i = $index) {
-          <li>
-            <span class="stage-num">Stage {{ i + 1 }}</span>
-            <strong>{{ stage.title }}</strong>
-            <span class="stage-date">{{ stage.date }}</span>
-            <p>{{ stage.text }}</p>
-          </li>
+  <section class="container cs-hero">
+    <a class="back-link" routerLink="/" fragment="case-studies">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M19 12H5" />
+        <path d="m11 18-6-6 6-6" />
+      </svg>
+      All case studies
+    </a>
+    <div class="cs-hero-top">
+      <span class="eyebrow">
+        Case study {{ cs.number }}
+        @if (cs.heading) {
+          · {{ cs.name ?? cs.title.split(' — ')[0] }}
         }
-      </ol>
-    </div>
-  }
-  @if (cs.heroShot; as hero) {
-    <button type="button" class="shot cs-hero-shot" (click)="openShot([hero], hero)">
-      <span class="shot-frame">
-        <img [src]="hero.src" [alt]="hero.label + ': ' + hero.caption" [width]="hero.width" [height]="hero.height" />
       </span>
-      <span class="pair-extra-caption"><span class="proto-side-label proto-side-new">Redesign</span> {{ hero.caption }}</span>
-    </button>
-  }
-</section>
-
-@if (cs.context; as ctx) {
-<section class="container cs-context" aria-labelledby="cs-context-title">
-  <div class="cs-context-grid" [class.cs-context-single]="!ctx.flow">
-    <div class="cs-context-text">
-      <span class="eyebrow">Context</span>
-      <h2 id="cs-context-title">{{ ctx.heading }}</h2>
-      @for (para of ctx.paragraphs; track $index) {
-        <p>{{ para }}</p>
+      @if (cs.status) {
+        <span class="case-status">{{ cs.status }}</span>
       }
     </div>
-    @if (ctx.flow; as flow) {
-    <figure class="flowmap" role="img" [attr.aria-label]="'How people use the app: ' + flowSummary(ctx)">
-      @for (step of flow; track step.title; let last = $last) {
-        <div class="fm-step">
-          <span class="fm-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              @switch (step.icon) {
-                @case ('record') {
-                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6" /><path d="M9 17h6" />
-                }
-                @case ('tree') {
-                  <path d="M4 4v14" /><path d="M4 8h6" /><path d="M4 16h6" /><rect x="11" y="5" width="9" height="6" rx="1" /><rect x="11" y="13" width="9" height="6" rx="1" />
-                }
-                @case ('review') {
-                  <rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1" /><path d="m9 13 2 2 4-4" />
-                }
-              }
-            </svg>
+    <h1 [class.cs-heading]="cs.heading">{{ cs.heading ?? cs.title }}</h1>
+    @if (cs.keyChange; as kc) {
+      <div class="cs-intro">
+        <p class="lead">{{ cs.lede ?? cs.summary }}</p>
+        <aside class="key-change" aria-labelledby="key-change-label">
+          <span class="kicker key-change-label" id="key-change-label">
+            <span class="key-change-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path
+                  d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2.3h6c0-1.1.4-1.8 1-2.3A7 7 0 0 0 12 2z"
+                />
+              </svg>
+            </span>
+            Core UX change
           </span>
+          <p>
+            <strong>{{ kc.lead }}</strong> {{ kc.text }}
+          </p>
+          <a [routerLink]="[]" fragment="screen-1">{{ kc.link }}</a>
+        </aside>
+      </div>
+    } @else {
+      <p class="lead lead-box">{{ cs.lede ?? cs.summary }}</p>
+    }
+    @if (cs.facts?.length) {
+      <dl class="cs-facts">
+        @for (f of cs.facts; track f.label) {
           <div>
-            <b>{{ step.title }}</b>
-            @if (step.sub) {
-              <span class="fm-sub">{{ step.sub }}</span>
-            }
-            @if (step.outcomes) {
-              <span class="fm-outcomes">
-                <span class="fm-ok">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></svg>
-                  Accepted
-                </span>
-                <span class="fm-bad">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6" /><path d="m15 9-6 6" /></svg>
-                  Rejected
-                </span>
-              </span>
-            }
-          </div>
-        </div>
-        @if (!last) {
-          <div class="fm-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+            <dt class="kicker">{{ f.label }}</dt>
+            <dd>{{ f.value }}</dd>
           </div>
         }
-      }
-      @if (ctx.roles; as roles) {
-      <div class="fm-roles">
-        <span class="fm-roles-label">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 11-5.7" /><path d="M18 13l4 1.5v3c0 2-1.7 3.4-4 4-2.3-.6-4-2-4-4v-3z" /></svg>
-          {{ roles.label }}
-        </span>
-        <span class="fm-chips">
-          @for (chip of roles.chips; track chip) {
-            <span>{{ chip }}</span>
-          }
-        </span>
-      </div>
-      }
-    </figure>
+      </dl>
+    } @else if (!cs.heading) {
+      <span class="case-meta">{{ cs.meta }}</span>
     }
-  </div>
-</section>
-}
+    @if (cs.context; as ctx) {
+      <div class="cs-stages">
+        <p class="cs-stages-intro">{{ ctx.stagesIntro }}</p>
+        <ol class="stages">
+          @for (stage of ctx.stages; track stage.title; let i = $index) {
+            <li>
+              <span class="stage-num">Stage {{ i + 1 }}</span>
+              <strong>{{ stage.title }}</strong>
+              <span class="stage-date">{{ stage.date }}</span>
+              <p>{{ stage.text }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    }
+    @if (cs.heroShot; as hero) {
+      <button type="button" class="shot cs-hero-shot" (click)="openShot([hero], hero)">
+        <span class="shot-frame">
+          <img
+            [src]="hero.src"
+            [alt]="hero.label + ': ' + hero.caption"
+            [width]="hero.width"
+            [height]="hero.height"
+          />
+        </span>
+        <span class="pair-extra-caption"
+          ><span class="proto-side-label proto-side-new">Redesign</span> {{ hero.caption }}</span
+        >
+      </button>
+    }
+  </section>
 
-<div class="container cs-list">
+  @if (cs.context; as ctx) {
+    <section class="container cs-context" aria-labelledby="cs-context-title">
+      <div class="cs-context-grid" [class.cs-context-single]="!ctx.flow">
+        <div class="cs-context-text">
+          <span class="eyebrow">Context</span>
+          <h2 id="cs-context-title">{{ ctx.heading }}</h2>
+          @for (para of ctx.paragraphs; track $index) {
+            <p>{{ para }}</p>
+          }
+        </div>
+        @if (ctx.flow; as flow) {
+          <figure
+            class="flowmap"
+            role="img"
+            [attr.aria-label]="'How people use the app: ' + flowSummary(ctx)"
+          >
+            @for (step of flow; track step.title; let last = $last) {
+              <div class="fm-step">
+                <span class="fm-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    @switch (step.icon) {
+                      @case ('record') {
+                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 3v5h5" />
+                        <path d="M9 13h6" />
+                        <path d="M9 17h6" />
+                      }
+                      @case ('tree') {
+                        <path d="M4 4v14" />
+                        <path d="M4 8h6" />
+                        <path d="M4 16h6" />
+                        <rect x="11" y="5" width="9" height="6" rx="1" />
+                        <rect x="11" y="13" width="9" height="6" rx="1" />
+                      }
+                      @case ('review') {
+                        <rect x="5" y="4" width="14" height="17" rx="2" />
+                        <path d="M9 4V3h6v1" />
+                        <path d="m9 13 2 2 4-4" />
+                      }
+                    }
+                  </svg>
+                </span>
+                <div>
+                  <b>{{ step.title }}</b>
+                  @if (step.sub) {
+                    <span class="fm-sub">{{ step.sub }}</span>
+                  }
+                  @if (step.outcomes) {
+                    <span class="fm-outcomes">
+                      <span class="fm-ok">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="m8 12 3 3 5-6" />
+                        </svg>
+                        Accepted
+                      </span>
+                      <span class="fm-bad">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="m9 9 6 6" />
+                          <path d="m15 9-6 6" />
+                        </svg>
+                        Rejected
+                      </span>
+                    </span>
+                  }
+                </div>
+              </div>
+              @if (!last) {
+                <div class="fm-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 5v14" />
+                    <path d="m6 13 6 6 6-6" />
+                  </svg>
+                </div>
+              }
+            }
+            @if (ctx.roles; as roles) {
+              <div class="fm-roles">
+                <span class="fm-roles-label">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="9" cy="8" r="4" />
+                    <path d="M2 21a7 7 0 0 1 11-5.7" />
+                    <path d="M18 13l4 1.5v3c0 2-1.7 3.4-4 4-2.3-.6-4-2-4-4v-3z" />
+                  </svg>
+                  {{ roles.label }}
+                </span>
+                <span class="fm-chips">
+                  @for (chip of roles.chips; track chip) {
+                    <span>{{ chip }}</span>
+                  }
+                </span>
+              </div>
+            }
+          </figure>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="container cs-list">
     <article class="card case">
       <div class="case-grid">
         <div class="case-col">
@@ -169,13 +214,26 @@
             <div class="gallery-group">
               <h4 class="gallery-title">{{ group.title }}</h4>
               <p class="gallery-note">{{ group.note }}</p>
+              @if (group.example && cs.chips?.length) {
+                <ul class="app-list" aria-label="Apps built on the system">
+                  @for (app of cs.chips; track app) {
+                    <li [class.is-example]="app === group.example">{{ app }}</li>
+                  }
+                  <li class="app-more">and more</li>
+                </ul>
+                <p class="gallery-example"><b>Example</b> {{ group.example }}</p>
+              }
               <div
                 class="gallery-grid"
                 [class.gallery-grid-boards]="group.natural"
                 [class.gallery-grid-single]="group.shots.length === 1"
               >
                 @for (shot of group.shots; track shot.src) {
-                  <button type="button" class="shot" (click)="openShot(galleryShots(gallery), shot)">
+                  <button
+                    type="button"
+                    class="shot"
+                    (click)="openShot(galleryShots(gallery), shot)"
+                  >
                     <span class="shot-frame" [class.shot-frame-natural]="group.natural">
                       <img
                         [src]="shot.src"
@@ -191,7 +249,6 @@
               </div>
             </div>
           }
-          <p class="shots-hint">Select an image to view it full size.</p>
         </section>
       }
 
@@ -212,11 +269,24 @@
                   <div class="story">
                     @if (pair.before; as before) {
                       <div class="story-row">
-                        <button type="button" class="shot" (click)="openShot(screenShots(screens), before)">
+                        <button
+                          type="button"
+                          class="shot"
+                          (click)="openShot(screenShots(screens), before)"
+                        >
                           <span class="shot-frame">
-                            <img [src]="before.src" [alt]="before.label" [width]="before.width" [height]="before.height" loading="lazy" />
+                            <img
+                              [src]="before.src"
+                              [alt]="before.label"
+                              [width]="before.width"
+                              [height]="before.height"
+                              loading="lazy"
+                            />
                           </span>
-                          <span class="pair-extra-caption"><span class="proto-side-label">Original</span> {{ before.caption }}</span>
+                          <span class="pair-extra-caption"
+                            ><span class="proto-side-label">Original</span>
+                            {{ before.caption }}</span
+                          >
                         </button>
                         <div class="story-text">
                           <div class="case-col">
@@ -236,11 +306,24 @@
                     }
                     @if (pair.after; as after) {
                       <div class="story-row">
-                        <button type="button" class="shot" (click)="openShot(screenShots(screens), after)">
+                        <button
+                          type="button"
+                          class="shot"
+                          (click)="openShot(screenShots(screens), after)"
+                        >
                           <span class="shot-frame">
-                            <img [src]="after.src" [alt]="after.label" [width]="after.width" [height]="after.height" loading="lazy" />
+                            <img
+                              [src]="after.src"
+                              [alt]="after.label"
+                              [width]="after.width"
+                              [height]="after.height"
+                              loading="lazy"
+                            />
                           </span>
-                          <span class="pair-extra-caption"><span class="proto-side-label proto-side-new">Redesign</span> {{ after.caption }}</span>
+                          <span class="pair-extra-caption"
+                            ><span class="proto-side-label proto-side-new">Redesign</span>
+                            {{ after.caption }}</span
+                          >
                         </button>
                         <div class="story-text">
                           <div class="case-col">
@@ -260,11 +343,24 @@
                     }
                     @for (extra of pair.extras ?? []; track extra.src; let last = $last) {
                       <div class="story-row">
-                        <button type="button" class="shot" (click)="openShot(screenShots(screens), extra)">
+                        <button
+                          type="button"
+                          class="shot"
+                          (click)="openShot(screenShots(screens), extra)"
+                        >
                           <span class="shot-frame">
-                            <img [src]="extra.src" [alt]="extra.label" [width]="extra.width" [height]="extra.height" loading="lazy" />
+                            <img
+                              [src]="extra.src"
+                              [alt]="extra.label"
+                              [width]="extra.width"
+                              [height]="extra.height"
+                              loading="lazy"
+                            />
                           </span>
-                          <span class="pair-extra-caption"><span class="proto-side-label proto-side-new">New</span> {{ extra.caption }}</span>
+                          <span class="pair-extra-caption"
+                            ><span class="proto-side-label proto-side-new">New</span>
+                            {{ extra.caption }}</span
+                          >
                         </button>
                         <div class="story-text">
                           @if (last) {
@@ -278,119 +374,170 @@
                     }
                   </div>
                 } @else {
-                @if (pair.stackRedesign) {
-                  <div class="proto-compare">
-                    @for (orig of [pair.before].concat(pair.extras ?? []); track $index) {
-                      @if (orig; as orig) {
-                        <button type="button" class="shot" (click)="openShot(screenShots(screens), orig)">
-                          <span class="shot-label proto-side-label">Original</span>
-                          <span class="shot-frame">
-                            <img [src]="orig.src" [alt]="orig.label" [width]="orig.width" [height]="orig.height" loading="lazy" />
-                          </span>
-                        </button>
+                  @if (pair.stackRedesign) {
+                    <div class="proto-compare">
+                      @for (orig of [pair.before].concat(pair.extras ?? []); track $index) {
+                        @if (orig; as orig) {
+                          <button
+                            type="button"
+                            class="shot"
+                            (click)="openShot(screenShots(screens), orig)"
+                          >
+                            <span class="shot-label proto-side-label">Original</span>
+                            <span class="shot-frame">
+                              <img
+                                [src]="orig.src"
+                                [alt]="orig.label"
+                                [width]="orig.width"
+                                [height]="orig.height"
+                                loading="lazy"
+                              />
+                            </span>
+                          </button>
+                        }
                       }
-                    }
-                  </div>
-                  @if (pair.after; as after) {
-                    <button type="button" class="shot pair-redesign-wide" (click)="openShot(screenShots(screens), after)">
-                      <span class="shot-label proto-side-label proto-side-new">Redesign</span>
-                      <span class="shot-frame">
-                        <img [src]="after.src" [alt]="after.label" [width]="after.width" [height]="after.height" loading="lazy" />
-                      </span>
-                    </button>
-                  }
-                } @else {
-                  <div class="proto-compare">
-                    @if (pair.before; as before) {
-                      <button type="button" class="shot" (click)="openShot(screenShots(screens), before)">
-                        <span class="shot-label proto-side-label">Original</span>
+                    </div>
+                    @if (pair.after; as after) {
+                      <button
+                        type="button"
+                        class="shot pair-redesign-wide"
+                        (click)="openShot(screenShots(screens), after)"
+                      >
+                        <span class="shot-label proto-side-label proto-side-new">Redesign</span>
                         <span class="shot-frame">
                           <img
-                            [src]="before.src"
-                            [alt]="before.label"
-                            [width]="before.width"
-                            [height]="before.height"
+                            [src]="after.src"
+                            [alt]="after.label"
+                            [width]="after.width"
+                            [height]="after.height"
                             loading="lazy"
                           />
                         </span>
                       </button>
-                    } @else {
-                      <div class="shot shot-pending">
-                        <span class="shot-label proto-side-label">Original</span>
-                        <span class="shot-frame shot-frame-pending">{{ pair.beforeNote }}</span>
-                      </div>
                     }
-                    @if (pair.after; as after) {
-                      <button type="button" class="shot" (click)="openShot(screenShots(screens), after)">
-                        <span class="shot-label proto-side-label proto-side-new">Redesign</span>
-                        <span class="shot-frame">
-                          <img [src]="after.src" [alt]="after.label" [width]="after.width" [height]="after.height" loading="lazy" />
-                        </span>
-                      </button>
-                    } @else {
-                      <div class="shot shot-pending">
-                        <span class="shot-label proto-side-label proto-side-new">Redesign</span>
-                        <span class="shot-frame shot-frame-pending">New design coming soon</span>
-                      </div>
-                    }
-                  </div>
-                  @if (pair.extras?.length) {
-                    <div class="proto-compare pair-extras">
-                      @for (extra of pair.extras; track extra.src) {
-                        <button type="button" class="shot" (click)="openShot(screenShots(screens), extra)">
-                          <span class="shot-label proto-side-label" [class.proto-side-new]="!extra.label.startsWith('Original')">
-                            {{ extra.label.split(' · ')[0] }}
-                          </span>
+                  } @else {
+                    <div class="proto-compare">
+                      @if (pair.before; as before) {
+                        <button
+                          type="button"
+                          class="shot"
+                          (click)="openShot(screenShots(screens), before)"
+                        >
+                          <span class="shot-label proto-side-label">Original</span>
                           <span class="shot-frame">
-                            <img [src]="extra.src" [alt]="extra.label" [width]="extra.width" [height]="extra.height" loading="lazy" />
+                            <img
+                              [src]="before.src"
+                              [alt]="before.label"
+                              [width]="before.width"
+                              [height]="before.height"
+                              loading="lazy"
+                            />
                           </span>
-                          <span class="pair-extra-caption">{{ extra.caption }}</span>
                         </button>
+                      } @else {
+                        <div class="shot shot-pending">
+                          <span class="shot-label proto-side-label">Original</span>
+                          <span class="shot-frame shot-frame-pending">{{ pair.beforeNote }}</span>
+                        </div>
+                      }
+                      @if (pair.after; as after) {
+                        <button
+                          type="button"
+                          class="shot"
+                          (click)="openShot(screenShots(screens), after)"
+                        >
+                          <span class="shot-label proto-side-label proto-side-new">Redesign</span>
+                          <span class="shot-frame">
+                            <img
+                              [src]="after.src"
+                              [alt]="after.label"
+                              [width]="after.width"
+                              [height]="after.height"
+                              loading="lazy"
+                            />
+                          </span>
+                        </button>
+                      } @else {
+                        <div class="shot shot-pending">
+                          <span class="shot-label proto-side-label proto-side-new">Redesign</span>
+                          <span class="shot-frame shot-frame-pending">New design coming soon</span>
+                        </div>
                       }
                     </div>
+                    @if (pair.extras?.length) {
+                      <div class="proto-compare pair-extras">
+                        @for (extra of pair.extras; track extra.src) {
+                          <button
+                            type="button"
+                            class="shot"
+                            (click)="openShot(screenShots(screens), extra)"
+                          >
+                            <span
+                              class="shot-label proto-side-label"
+                              [class.proto-side-new]="!extra.label.startsWith('Original')"
+                            >
+                              {{ extra.label.split(' · ')[0] }}
+                            </span>
+                            <span class="shot-frame">
+                              <img
+                                [src]="extra.src"
+                                [alt]="extra.label"
+                                [width]="extra.width"
+                                [height]="extra.height"
+                                loading="lazy"
+                              />
+                            </span>
+                            <span class="pair-extra-caption">{{ extra.caption }}</span>
+                          </button>
+                        }
+                      </div>
+                    }
                   }
-                }
-                @if (pair.notes; as n) {
-                  <div class="case-grid pair-notes">
-                    <div class="case-col">
-                      <span class="kicker">The issue</span>
-                      <p>{{ n.issue }}</p>
+                  @if (pair.notes; as n) {
+                    <div class="case-grid pair-notes">
+                      <div class="case-col">
+                        <span class="kicker">The issue</span>
+                        <p>{{ n.issue }}</p>
+                      </div>
+                      <div class="case-col">
+                        <span class="kicker">What I changed</span>
+                        <p>{{ n.changed }}</p>
+                      </div>
+                      <div class="case-col case-result">
+                        <span class="kicker kicker-success">Why</span>
+                        <p>{{ n.why }}</p>
+                      </div>
                     </div>
-                    <div class="case-col">
-                      <span class="kicker">What I changed</span>
-                      <p>{{ n.changed }}</p>
+                  }
+                  @if (pair.steps; as st) {
+                    <div class="pair-steps">
+                      <div class="pair-steps-col">
+                        <span class="kicker"
+                          >Before: {{ st.task }} · {{ st.before.length }} steps</span
+                        >
+                        <ol>
+                          @for (step of st.before; track $index) {
+                            <li>{{ step }}</li>
+                          }
+                        </ol>
+                      </div>
+                      <div class="pair-steps-col pair-steps-after">
+                        <span class="kicker kicker-success"
+                          >After: the same task · {{ st.after.length }} steps</span
+                        >
+                        <ol>
+                          @for (step of st.after; track $index) {
+                            <li>{{ step }}</li>
+                          }
+                        </ol>
+                      </div>
                     </div>
-                    <div class="case-col case-result">
-                      <span class="kicker kicker-success">Why</span>
-                      <p>{{ n.why }}</p>
-                    </div>
-                  </div>
-                }
-                @if (pair.steps; as st) {
-                  <div class="pair-steps">
-                    <div class="pair-steps-col">
-                      <span class="kicker">Before: {{ st.task }} · {{ st.before.length }} steps</span>
-                      <ol>
-                        @for (step of st.before; track $index) {
-                          <li>{{ step }}</li>
-                        }
-                      </ol>
-                    </div>
-                    <div class="pair-steps-col pair-steps-after">
-                      <span class="kicker kicker-success">After: the same task · {{ st.after.length }} steps</span>
-                      <ol>
-                        @for (step of st.after; track $index) {
-                          <li>{{ step }}</li>
-                        }
-                      </ol>
-                    </div>
-                  </div>
-                }
+                  }
                 }
               </li>
             }
           </ol>
-          <p class="shots-hint">Select a screenshot to view it full size. Names of other staff are blurred.</p>
+          <p class="shots-hint">Names of other staff are blurred.</p>
         </section>
       }
 
@@ -425,7 +572,11 @@
             >
               <div class="proto-compare">
                 @if (cs.compare?.[0]; as original) {
-                  <button type="button" class="shot" (click)="openShot(allShots(cs.compare, progression), original)">
+                  <button
+                    type="button"
+                    class="shot"
+                    (click)="openShot(allShots(cs.compare, progression), original)"
+                  >
                     <span class="shot-label proto-side-label">Original</span>
                     <span class="shot-frame">
                       <img
@@ -437,14 +588,22 @@
                     </span>
                   </button>
                 }
-                <button type="button" class="shot" (click)="openShot(allShots(cs.compare, progression), p)">
+                <button
+                  type="button"
+                  class="shot"
+                  (click)="openShot(allShots(cs.compare, progression), p)"
+                >
                   <span class="shot-label proto-side-label proto-side-new">{{ p.label }}</span>
                   <span class="shot-frame">
-                    <img [src]="p.src" [alt]="p.label + ': ' + p.caption" [width]="p.width" [height]="p.height" />
+                    <img
+                      [src]="p.src"
+                      [alt]="p.label + ': ' + p.caption"
+                      [width]="p.width"
+                      [height]="p.height"
+                    />
                   </span>
                 </button>
               </div>
-              <p class="shots-hint">Select a screenshot to view it full size.</p>
 
               <div class="proto-notes">
                 <p class="proto-focus">{{ p.focus }}</p>
@@ -453,7 +612,9 @@
                   @for (s of p.solves; track s.text) {
                     <li>
                       @if (s.issue) {
-                        <a class="issue-ref" [routerLink]="[]" [fragment]="'issue-' + s.issue">Issue {{ s.issue }}</a>
+                        <a class="issue-ref" [routerLink]="[]" [fragment]="'issue-' + s.issue"
+                          >Issue {{ s.issue }}</a
+                        >
                       } @else {
                         <span class="issue-ref issue-ref-extra">Also</span>
                       }
@@ -462,7 +623,9 @@
                   }
                 </ul>
                 @if (p.stillOpen) {
-                  <p class="proto-open"><span class="kicker">Left for the next prototype</span> {{ p.stillOpen }}</p>
+                  <p class="proto-open">
+                    <span class="kicker">Left for the next prototype</span> {{ p.stillOpen }}
+                  </p>
                 }
               </div>
             </div>
@@ -472,7 +635,9 @@
 
       @if (cs.audit; as audit) {
         <section class="case-part">
-          <h3 class="case-part-title">The audit: {{ audit.length }} issues and how the prototypes fix them</h3>
+          <h3 class="case-part-title">
+            The audit: {{ audit.length }} issues and how the prototypes fix them
+          </h3>
           <ol class="audit">
             @for (item of audit; track item.title; let i = $index) {
               <li class="audit-item" [id]="'issue-' + (i + 1)">
@@ -518,7 +683,7 @@
         </section>
       }
 
-      @if (cs.chips?.length) {
+      @if (cs.chips?.length && !chipsInGallery()) {
         <div class="chips">
           @for (chip of cs.chips; track chip) {
             <span class="chip">{{ chip }}</span>
@@ -527,29 +692,21 @@
       }
     </article>
 
-  <nav class="cs-pager" aria-label="More case studies">
-    @if (prev(); as p) {
-      <a class="cs-pager-link" [routerLink]="['/case-studies', p.id]">
-        <span class="cs-pager-dir">← Previous · {{ p.number }}</span>
-        <span class="cs-pager-title">{{ p.title }}</span>
-      </a>
-    }
-    @if (next(); as n) {
-      <a class="cs-pager-link cs-pager-next" [routerLink]="['/case-studies', n.id]">
-        <span class="cs-pager-dir">Next · {{ n.number }} →</span>
-        <span class="cs-pager-title">{{ n.title }}</span>
-      </a>
-    }
-  </nav>
-</div>
-
-<section class="container cs-end">
-  <p>Want the details behind this one?</p>
-  <div class="actions">
-    <a class="btn btn-dark" [href]="'mailto:' + email">Email me</a>
-    <a class="btn btn-outline" routerLink="/">Back to home</a>
+    <nav class="cs-pager" aria-label="More case studies">
+      @if (prev(); as p) {
+        <a class="cs-pager-link" [routerLink]="['/case-studies', p.id]">
+          <span class="cs-pager-dir">← Previous · {{ p.number }}</span>
+          <span class="cs-pager-title">{{ p.title }}</span>
+        </a>
+      }
+      @if (next(); as n) {
+        <a class="cs-pager-link cs-pager-next" [routerLink]="['/case-studies', n.id]">
+          <span class="cs-pager-dir">Next · {{ n.number }} →</span>
+          <span class="cs-pager-title">{{ n.title }}</span>
+        </a>
+      }
+    </nav>
   </div>
-</section>
 }
 
 <dialog
@@ -561,17 +718,38 @@
 >
   @if (lightboxShot(); as shot) {
     <figure class="lightbox-figure">
-      <img [src]="shot.src" [alt]="shot.label + ': ' + shot.caption" [width]="shot.width" [height]="shot.height" />
+      <img
+        [src]="shot.src"
+        [alt]="shot.label + ': ' + shot.caption"
+        [width]="shot.width"
+        [height]="shot.height"
+      />
       <figcaption>
         <strong>{{ shot.label }}</strong>
         <span>{{ shot.caption }}</span>
       </figcaption>
     </figure>
     <div class="lightbox-controls">
-      <button type="button" class="lightbox-btn" (click)="stepShot(-1)" aria-label="Previous screenshot">‹</button>
+      <button
+        type="button"
+        class="lightbox-btn"
+        (click)="stepShot(-1)"
+        aria-label="Previous screenshot"
+      >
+        ‹
+      </button>
       <span class="lightbox-count">{{ lightboxIndex() + 1 }} / {{ lightboxShots().length }}</span>
-      <button type="button" class="lightbox-btn" (click)="stepShot(1)" aria-label="Next screenshot">›</button>
-      <button type="button" class="lightbox-btn lightbox-close" (click)="closeShot()" aria-label="Close">✕</button>
+      <button type="button" class="lightbox-btn" (click)="stepShot(1)" aria-label="Next screenshot">
+        ›
+      </button>
+      <button
+        type="button"
+        class="lightbox-btn lightbox-close"
+        (click)="closeShot()"
+        aria-label="Close"
+      >
+        ✕
+      </button>
     </div>
   }
 </dialog>

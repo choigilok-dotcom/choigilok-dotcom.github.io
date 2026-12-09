@@ -134,9 +134,9 @@ svg {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(17, 20, 24, 0.08);
 }
 
 .nav {
@@ -152,8 +152,9 @@ svg {
 
 .brand {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
   text-decoration: none;
   color: var(--ink);
   &:hover {
@@ -161,24 +162,22 @@ svg {
   }
 }
 
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 12.5px;
-}
-
+/* Name in the headline font, role in small mono capitals under it. */
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brand-role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -199,19 +198,6 @@ svg {
     &.is-active {
       color: var(--ink);
       font-weight: 600;
-    }
-  }
-
-  .nav-cta {
-    color: var(--bg);
-    background: var(--ink);
-    padding: 9px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: transform 0.15s;
-    &:hover {
-      color: var(--bg);
-      transform: translateY(-1px);
     }
   }
 }
@@ -235,7 +221,12 @@ svg {
   text-decoration: none;
   font-weight: 600;
   font-size: 15px;
-  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+  /* Every button hovers the same way: a soft shadow, no color change, no movement. */
+  transition: box-shadow 0.15s;
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba(17, 20, 24, 0.25);
+  }
 
   svg {
     width: 16px;
@@ -249,7 +240,16 @@ svg {
   color: var(--bg);
   &:hover {
     color: var(--bg);
-    transform: translateY(-1px);
+  }
+}
+
+/* Orange call to action: Let's talk and Read case study */
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  &:hover {
+    color: #fff;
   }
 }
 
@@ -259,25 +259,6 @@ svg {
   color: var(--ink);
   &:hover {
     color: var(--ink);
-    border-color: var(--ink);
-  }
-}
-
-.btn-light {
-  background: #fff;
-  color: var(--ink);
-  &:hover {
-    color: var(--ink);
-    background: #e9eaf2;
-  }
-}
-
-.btn-ghost {
-  border: 1px solid #3a414b;
-  color: #fff;
-  &:hover {
-    color: #fff;
-    border-color: #fff;
   }
 }
 
@@ -351,13 +332,6 @@ h2 {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 20px;
-}
-
-.case-number {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--accent);
 }
 
 .case-meta {
@@ -496,10 +470,6 @@ h2 {
     &.is-current {
       background: var(--soft);
     }
-  }
-
-  .case-number {
-    font-size: 15px;
   }
 }
 
@@ -929,6 +899,8 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 16px;
+  /* Last thing on the page, so it keeps space above the footer. */
+  margin-bottom: 80px;
 }
 
 .cs-pager-link {
@@ -1465,11 +1437,64 @@ h2 {
 }
 
 .gallery-note {
-  max-width: 70ch;
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink-2);
   margin-bottom: 16px;
+}
+
+/* Apps on the design system; the one shown below is highlighted. */
+.app-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #f2f1ee;
+    color: var(--ink-2);
+    font-size: 14px;
+  }
+
+  .is-example {
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-weight: 600;
+  }
+
+  .app-more {
+    background: none;
+    color: var(--muted);
+    font-style: italic;
+  }
+}
+
+.gallery-example {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
 }
 
 .gallery-grid {
@@ -1716,22 +1741,13 @@ h2 {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
-  /* Two rows: name with "Let's talk" beside it, then the page links. */
+  /* Two rows: name, then the page links. */
   .nav {
-    position: relative;
     row-gap: 2px;
   }
   .nav-links {
     gap: 0 16px;
     font-size: 14px;
-
-    .nav-cta {
-      position: absolute;
-      top: 9px;
-      right: 24px;
-      padding: 6px 14px;
-      font-size: 14px;
-    }
   }
   /* Dropdown spans the header width so it never runs off screen */
   .nav-menu {

@@ -23,7 +23,7 @@ export class App {
   private readonly demosButton = viewChild<ElementRef<HTMLButtonElement>>('demosButton');
 
   protected readonly name = profile.name;
-  protected readonly initials = profile.initials;
+  protected readonly role = profile.role;
   protected readonly year = new Date().getFullYear();
   protected readonly caseStudies = caseStudies;
   protected readonly demos = demos;

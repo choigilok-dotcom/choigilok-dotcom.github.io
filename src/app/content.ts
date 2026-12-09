@@ -16,6 +16,10 @@ export interface WebWork {
   kind: string;
   description: string;
   stack: string[];
+  /** Sites shown as clickable thumbnails at the bottom of the card, e.g. each blog. */
+  links?: { label: string; url: string; domain: string; thumb: string }[];
+  /** Platforms shown as numbered tiles at the bottom of the card, oldest first. */
+  platforms?: string[];
   url?: string;
   /** Homepage screenshot (1440 × 900) shown in a browser frame. */
   screenshot?: string;
@@ -39,8 +43,8 @@ export interface CaseCard {
   id: string;
   title: string;
   text: string;
-  /** Screenshot at the top of the card. */
-  shot: { src: string; alt: string; width: number; height: number };
+  /** Screenshot at the top of the card; label and caption show in the lightbox. */
+  shot: Shot & { alt: string };
 }
 
 export interface InternalApp {
@@ -193,6 +197,8 @@ export interface GalleryGroup {
   note: string;
   /** Show shots at their natural size, one per row on small screens (boards, sheets). */
   natural?: boolean;
+  /** One app shown as an example of many: the case study's chips are listed, this one highlighted. */
+  example?: string;
   shots: Shot[];
 }
 
@@ -209,6 +215,8 @@ export interface Job {
 export const profile = {
   name: 'Gilok Choi',
   initials: 'GC',
+  /** Short role shown beside the name in the header. */
+  role: 'UX Engineer / Front-End Developer',
   title: 'Front-End Developer / UX Designer',
   location: 'Long Island, New York',
   email: 'choigilok@gmail.com',
@@ -277,14 +285,35 @@ export const webWork: WebWork[] = [
     kind: 'Internal · 3 platforms',
     description:
       'The company’s internal site for employees. I’ve built it three times on three platforms as the business and its technology evolved, and keep adding sections as needs change.',
-    stack: ['IBM WebSphere', 'Microsoft SharePoint', 'Liferay + WildFly'],
+    platforms: ['IBM WebSphere', 'Microsoft SharePoint', 'Liferay + WildFly'],
+    stack: [],
   },
   {
     title: 'Company blogs',
     kind: 'Public · 5+ blogs',
     description:
-      'Public blogs for the company’s brands, including IAS, MAS and Relocate USA. I develop and maintain their templates, themes and plugins, keeping design, functionality and performance consistent across all of them.',
-    stack: ['IAS Blog', 'MAS Blog', 'Relocate USA', 'and more'],
+      'Public blogs for the company’s brands. I develop and maintain their templates, themes and plugins, keeping design, functionality and performance consistent across all of them.',
+    links: [
+      {
+        label: 'IAS Blog',
+        url: 'https://blog.intlauto.com/',
+        domain: 'blog.intlauto.com',
+        thumb: 'images/blogs/ias-blog.jpg',
+      },
+      {
+        label: 'MAS Blog',
+        url: 'https://blog.militaryautosource.com/',
+        domain: 'blog.militaryautosource.com',
+        thumb: 'images/blogs/mas-blog.jpg',
+      },
+      {
+        label: 'Relocate USA',
+        url: 'https://relocateusa.com/',
+        domain: 'relocateusa.com',
+        thumb: 'images/blogs/relocate-usa.jpg',
+      },
+    ],
+    stack: [],
   },
 ];
 
@@ -835,13 +864,13 @@ export const caseStudies: CaseStudy[] = [
     name: 'Design System',
     heading: 'A design system for internal applications',
     meta: 'Design system · Angular · Claude AI',
-    summary: 'One shared design system and Angular starter kit, now behind seven internal apps.',
+    summary: 'One shared design system and Angular starter kit, now behind 10+ internal apps.',
     problem:
       'Internal apps were built one at a time with no shared standard. Every app looked and behaved differently, and hand-copied button and status-pill markup had spread across about 10 feature files.',
     approach:
       'Designed and built the system end to end in Claude AI — brand, color, type, spacing, tokens and usage rules. Extracted a portable starter kit from the Customer Order Inquiry tool with five shared Angular components: button, badge, section card, field list and progress steps.',
     result:
-      'Seven internal applications now run on the system, with more in development — and every new app starts from the same kit.',
+      'More than 10 internal applications now run on the system, with more in development — and every new app starts from the same kit.',
     chips: [
       'Custom Email System',
       'Customer Order Inquiry',
@@ -895,8 +924,9 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: 'In use: Customer Order Inquiry',
-        note: 'The reference app the starter kit was extracted from. Staff find a customer, pick an order and read its vehicle, shipping, financial and activity detail. Shown with sample data.',
+        title: 'In use: 10+ internal applications',
+        note: 'The system runs behind more than 10 internal applications, from order lookups to dashboards. Below is one example, Customer Order Inquiry: the reference app the starter kit was extracted from. Staff find a customer, pick an order and read its vehicle, shipping, financial and activity detail. Shown with sample data.',
+        example: 'Customer Order Inquiry',
         shots: [
           dsShot(
             'app-landing',
@@ -922,6 +952,11 @@ export const caseStudies: CaseStudy[] = [
             'app-activity',
             'Activity',
             'Tasks, documents, mail history and comments, in tabs with a segmented control.',
+          ),
+          dsShot(
+            'app-comments',
+            'Comments',
+            'Add a note to the order and read earlier ones, each with its author and date.',
           ),
         ],
       },
@@ -1036,6 +1071,8 @@ export const caseCards: CaseCard[] = [
     text: 'A 10-point UX audit of the sales team’s vehicle search, and four prototypes that fix it.',
     shot: {
       src: 'images/inventory/prototype-4.webp',
+      label: 'MAS Inventory',
+      caption: 'Prototype 4: a filter sidebar and vehicle cards.',
       alt: 'Prototype 4 of the MAS Inventory search: a filter sidebar and vehicle cards with price, specs, stock number, VIN and location.',
       width: 1213,
       height: 826,
@@ -1044,9 +1081,11 @@ export const caseCards: CaseCard[] = [
   {
     id: 'design-system',
     title: 'A design system for internal applications',
-    text: 'One shared design system and Angular starter kit, now behind seven internal apps. New apps start consistent instead of from scratch.',
+    text: 'One shared design system and Angular starter kit, now behind 10+ internal apps. New apps start consistent instead of from scratch.',
     shot: {
       src: 'images/design-system/foundations-color.webp',
+      label: 'Design system',
+      caption: 'Color foundations: brand colors, ink, surfaces and status pills.',
       alt: 'The design system’s color foundations: brand colors, ink, surfaces and status pills.',
       width: 1816,
       height: 1186,
@@ -1073,7 +1112,7 @@ export const toolkit: SkillGroup[] = [
     group: 'Front-end development',
     note: 'Production web apps and responsive sites.',
     key: ['Angular', 'TypeScript', 'Tailwind CSS'],
-    more: ['HTML5', 'CSS3', 'JavaScript', 'Sass', 'CSS Grid', 'Flexbox', 'AngularJS', 'Bootstrap'],
+    more: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'AngularJS', 'Bootstrap'],
   },
   {
     group: 'AI-assisted design & development',
@@ -1091,7 +1130,15 @@ export const toolkit: SkillGroup[] = [
     group: 'CMS & enterprise platforms',
     note: 'Public sites, blogs and company intranets.',
     key: [],
-    more: ['Contentful', 'WordPress', 'SharePoint', 'Liferay', 'IBM WebSphere', 'Drupal', 'Magento'],
+    more: [
+      'Contentful',
+      'WordPress',
+      'SharePoint',
+      'Liferay',
+      'IBM WebSphere',
+      'Drupal',
+      'Magento',
+    ],
   },
   {
     group: 'Development tools',

@@ -1,6 +1,6 @@
 import { Component, ElementRef, computed, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CaseContext, GalleryGroup, ScreenPair, Shot, caseStudies, profile } from '../content';
+import { CaseContext, GalleryGroup, ScreenPair, Shot, caseStudies } from '../content';
 
 /** One case study page. The route passes the case id through `data.id`. */
 @Component({
@@ -13,9 +13,12 @@ export class CaseStudy {
 
   private readonly index = computed(() => caseStudies.findIndex((c) => c.id === this.id()));
   protected readonly cs = computed(() => caseStudies[this.index()]);
+  /** The gallery already lists the chips as apps, so the closing chip row would repeat them. */
+  protected readonly chipsInGallery = computed(
+    () => this.cs().gallery?.some((group) => group.example) ?? false,
+  );
   protected readonly prev = computed(() => caseStudies[this.index() - 1]);
   protected readonly next = computed(() => caseStudies[this.index() + 1]);
-  protected readonly email = profile.email;
 
   /* ---------- Prototype tabs ---------- */
 
