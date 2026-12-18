@@ -6,10 +6,10 @@
         I design and build enterprise apps people <em>rely on every&nbsp;day.</em>
       </h1>
       <p class="h-lede">
-        UX Engineer and front-end developer with <strong>15 years</strong> of experience and a
+        UX Engineer and front-end developer with <strong>15+ years</strong> of experience and a
         <strong>Ph.D. in Information Science</strong>. At OMSC I’ve led front-end work on
         <strong>50+ internal applications</strong>, three company intranets, a company-wide design
-        system, two public websites and five-plus corporate blogs.
+        system, two public websites and three corporate blogs.
       </p>
       <div class="actions">
         <a class="pill" [href]="'mailto:' + email">
@@ -397,6 +397,7 @@
     </div>
     <div class="h-split edu">
       <h2 id="edu-title">Trained in research and usability</h2>
+      <div>
       <ol>
         @for (d of education; track d.degree) {
           <li>
@@ -411,6 +412,19 @@
           </li>
         }
       </ol>
+      <h3 class="edu-sub">Scholarships</h3>
+      <ol>
+        @for (s of scholarships; track s.name) {
+          <li>
+            <span class="years">{{ s.years }}</span>
+            <div>
+              <h3>{{ s.name }}</h3>
+              <p class="school">{{ s.school }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+      </div>
     </div>
   </section>
 </div>

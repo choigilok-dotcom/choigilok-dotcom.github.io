@@ -966,6 +966,11 @@
     align-content: start;
   }
 
+  /* An odd last group spans the row instead of leaving an empty cell. */
+  .tk:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
   .tk h3 {
     font-size: 1.3rem;
     font-weight: 600;
@@ -1017,7 +1022,7 @@
 
     li {
       display: grid;
-      grid-template-columns: 4.5rem minmax(0, 1fr);
+      grid-template-columns: 5rem minmax(0, 1fr);
       gap: 1.25rem;
       padding: 1.25rem 0;
       border-bottom: 1px solid var(--line);
@@ -1033,7 +1038,18 @@
       border-bottom: 0;
     }
 
-    time {
+    .edu-sub {
+      margin: 2.5rem 0 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    time,
+    .years {
       font-family: var(--font-mono);
       font-size: 0.85rem;
       color: var(--accent);
@@ -1091,6 +1107,14 @@
 
     .toolkit {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tk:last-child:nth-child(3n + 1) {
+      grid-column: auto;
+    }
+
+    .tk:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
 

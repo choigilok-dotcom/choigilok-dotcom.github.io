@@ -5,7 +5,7 @@ import { Experience } from './experience/experience';
 import { Home } from './home/home';
 
 export const routes: Routes = [
-  { path: '', component: Home, title: 'Gilok Choi — Front-End Developer / UX Designer' },
+  { path: '', component: Home, title: 'Gilok Choi — UX Engineer / Front-End Developer' },
   // One page per case study; `data.id` binds to the component's `id` input.
   ...caseStudies.map((cs) => ({
     path: `case-studies/${cs.id}`,

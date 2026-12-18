@@ -5,6 +5,7 @@ import {
   caseCards,
   caseStudies,
   education,
+  scholarships,
   featuredCase,
   heroStats,
   principles,
@@ -38,6 +39,7 @@ export class Home {
     caseStudies.find((cs) => cs.id === 'design-system')?.chips ?? [];
   protected readonly toolkit = toolkit;
   protected readonly education = education;
+  protected readonly scholarships = scholarships;
 
   /** Hero screenshot callouts: position on the image (%) and what each marks. */
   protected readonly pins = [

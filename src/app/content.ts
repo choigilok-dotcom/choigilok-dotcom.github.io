@@ -217,7 +217,7 @@ export const profile = {
   initials: 'GC',
   /** Short role shown beside the name in the header. */
   role: 'UX Engineer / Front-End Developer',
-  title: 'Front-End Developer / UX Designer',
+  title: 'UX Engineer / Front-End Developer',
   location: 'Long Island, New York',
   email: 'choigilok@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/gilok-choi-13b859235/',
@@ -227,7 +227,7 @@ export const profile = {
 };
 
 export const heroStats: Stat[] = [
-  { value: '15', label: 'years designing and building for the web' },
+  { value: '15+', label: 'years designing and building for the web' },
   { value: '12+', label: 'years leading front-end work at OMSC' },
   { value: '50+', label: 'internal applications designed and shipped' },
   { value: '10+', label: 'public websites, blogs and intranets' },
@@ -290,7 +290,7 @@ export const webWork: WebWork[] = [
   },
   {
     title: 'Company blogs',
-    kind: 'Public · 5+ blogs',
+    kind: 'Public · 3 blogs',
     description:
       'Public blogs for the company’s brands. I develop and maintain their templates, themes and plugins, keeping design, functionality and performance consistent across all of them.',
     links: [
@@ -860,17 +860,17 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'design-system',
     number: '03',
-    title: 'Design System — one shared system behind 10+ internal apps',
+    title: 'Design System — one shared system behind seven internal apps',
     name: 'Design System',
     heading: 'A design system for internal applications',
     meta: 'Design system · Angular · Claude AI',
-    summary: 'One shared design system and Angular starter kit, now behind 10+ internal apps.',
+    summary: 'One shared design system and Angular starter kit, now behind seven internal apps.',
     problem:
       'Internal apps were built one at a time with no shared standard. Every app looked and behaved differently, and hand-copied button and status-pill markup had spread across about 10 feature files.',
     approach:
       'Designed and built the system end to end in Claude AI — brand, color, type, spacing, tokens and usage rules. Extracted a portable starter kit from the Customer Order Inquiry tool with five shared Angular components: button, badge, section card, field list and progress steps.',
     result:
-      'More than 10 internal applications now run on the system, with more in development — and every new app starts from the same kit.',
+      'Seven internal applications now run on the system, with more in development — and every new app starts from the same kit.',
     chips: [
       'Custom Email System',
       'Customer Order Inquiry',
@@ -924,8 +924,8 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: 'In use: 10+ internal applications',
-        note: 'The system runs behind more than 10 internal applications, from order lookups to dashboards. Below is one example, Customer Order Inquiry: the reference app the starter kit was extracted from. Staff find a customer, pick an order and read its vehicle, shipping, financial and activity detail. Shown with sample data.',
+        title: 'In use: seven internal applications',
+        note: 'The system runs behind seven internal applications, from order lookups to dashboards. Below is one example, Customer Order Inquiry: the reference app the starter kit was extracted from. Staff find a customer, pick an order and read its vehicle, shipping, financial and activity detail. Shown with sample data.',
         example: 'Customer Order Inquiry',
         shots: [
           dsShot(
@@ -966,7 +966,7 @@ export const caseStudies: CaseStudy[] = [
 
 export const experience: Job[] = [
   {
-    role: 'Front-End Developer / UX Designer',
+    role: 'UX Engineer / Front-End Developer',
     company: 'OMSC',
     location: 'Long Island, NY',
     period: 'April 2014 – Present',
@@ -976,11 +976,12 @@ export const experience: Job[] = [
       'Architected and built a company-wide design system with reusable UI components, standardized design patterns, interaction guidelines, and an Angular starter kit, adopted across seven applications.',
       'Manage Contentful CMS architecture and content experiences, including content models, publishing workflows, and three corporate blog platforms (IAS, MAS, and Relocated USA).',
       'Designed, developed, and modernized three corporate intranets using IBM WebSphere, SharePoint, and Liferay.',
-      'Integrate AI-assisted design and development workflows using Claude AI for UX exploration, prototyping, and UI engineering; previously developed the HDMilitary.com e-commerce platform using Magento.',
+      'Integrate AI-assisted design and development workflows using Claude AI for UX exploration, prototyping, and UI engineering.',
+      'Developed the HDMilitary.com e-commerce platform using Magento.',
     ],
   },
   {
-    role: 'UX Engineer & Frontend Developer',
+    role: 'UX Engineer / Front-End Developer',
     company: 'Instigator',
     location: 'New York, NY',
     period: 'January 2012 – December 2013',
@@ -1007,7 +1008,8 @@ export const experience: Job[] = [
     period: 'January 2003 – June 2003',
     kind: 'Internship',
     bullets: [
-      'Conducted usability evaluations of The University of Texas website, developing test plans, assessing user interactions, and documenting findings to recommend UX improvements; produced captioned video content using QuickTime Pro and SMIL.',
+      'Conducted usability evaluations of The University of Texas website, developing test plans, assessing user interactions, and documenting findings to recommend UX improvements.',
+      'Produced captioned video content using QuickTime Pro and SMIL.',
     ],
   },
 ];
@@ -1029,6 +1031,21 @@ export const education: Degree[] = [
   },
   { degree: 'M.A. in Communication', school: 'Ewha Womans University, Seoul, Korea', year: '1998' },
   { degree: 'B.A. in Communication', school: 'Ewha Womans University, Seoul, Korea', year: '1994' },
+];
+
+export interface Scholarship {
+  name: string;
+  school: string;
+  years: string;
+}
+
+export const scholarships: Scholarship[] = [
+  {
+    name: 'Catheryne S. Franklin and Temple Foundation Centennial Scholarships',
+    school: 'UT Austin School of Information',
+    years: '2002–2008',
+  },
+  { name: 'Dell Research Scholarship', school: 'UT Austin', years: '2002–2004' },
 ];
 
 /* ---------- Home page: case studies and toolkit ---------- */
@@ -1081,7 +1098,7 @@ export const caseCards: CaseCard[] = [
   {
     id: 'design-system',
     title: 'A design system for internal applications',
-    text: 'One shared design system and Angular starter kit, now behind 10+ internal apps. New apps start consistent instead of from scratch.',
+    text: 'One shared design system and Angular starter kit, now behind seven internal apps. New apps start consistent instead of from scratch.',
     shot: {
       src: 'images/design-system/foundations-color.webp',
       label: 'Design system',
@@ -1112,13 +1129,13 @@ export const toolkit: SkillGroup[] = [
     group: 'Front-end development',
     note: 'Production web apps and responsive sites.',
     key: ['Angular', 'TypeScript', 'Tailwind CSS'],
-    more: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'AngularJS', 'Bootstrap'],
+    more: ['HTML5', 'CSS3', 'JavaScript', 'AngularJS', 'Bootstrap'],
   },
   {
     group: 'AI-assisted design & development',
     note: 'Faster prototypes and front-end builds with AI.',
     key: ['Claude AI'],
-    more: ['AI-assisted UX design', 'AI-assisted prototyping', 'AI-assisted front-end development'],
+    more: ['Cursor', 'AI-assisted UX design', 'AI-assisted prototyping', 'AI-assisted front-end development'],
   },
   {
     group: 'Evaluation',
@@ -1145,5 +1162,11 @@ export const toolkit: SkillGroup[] = [
     note: 'Version control, debugging and packages.',
     key: ['Git'],
     more: ['Chrome DevTools', 'npm'],
+  },
+  {
+    group: 'Additional technologies',
+    note: 'Libraries, languages and data from earlier projects.',
+    key: [],
+    more: ['jQuery', 'Dojo', 'PHP', 'Java', 'XML', 'MySQL'],
   },
 ];
