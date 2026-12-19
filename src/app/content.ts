@@ -1135,7 +1135,7 @@ export const toolkit: SkillGroup[] = [
     group: 'AI-assisted design & development',
     note: 'Faster prototypes and front-end builds with AI.',
     key: ['Claude AI'],
-    more: ['Cursor', 'AI-assisted UX design', 'AI-assisted prototyping', 'AI-assisted front-end development'],
+    more: ['AI-assisted UX design', 'Cursor'],
   },
   {
     group: 'Evaluation',
