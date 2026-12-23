@@ -11,7 +11,22 @@
         <span class="case-status">{{ cs.status }}</span>
       }
     </div>
-    <h1 [class.cs-heading]="cs.heading">{{ cs.heading ?? cs.title }}</h1>
+    <div class="cs-title-row">
+      <h1 [class.cs-heading]="cs.heading">{{ cs.heading ?? cs.title }}</h1>
+      @if (cs.demoUrl) {
+        <a class="pill pill-orange cs-demo" [href]="cs.demoUrl" target="_blank" rel="noopener">
+          <span class="pill-icon" aria-hidden="true">
+            <svg class="solid" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10.5-6.5z" /></svg>
+          </span>
+          Live Demo<span class="visually-hidden"
+            >: {{ cs.name ?? cs.title.split(' — ')[0] }} (opens in a new tab)</span
+          >
+          <span class="pill-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </span>
+        </a>
+      }
+    </div>
     @if (cs.keyChange; as kc) {
       <div class="cs-intro">
         <p class="lead">{{ cs.lede ?? cs.summary }}</p>
@@ -48,19 +63,6 @@
       </dl>
     } @else if (!cs.heading) {
       <span class="case-meta">{{ cs.meta }}</span>
-    }
-    @if (cs.demoUrl) {
-      <a class="pill pill-orange cs-demo" [href]="cs.demoUrl" target="_blank" rel="noopener">
-        <span class="pill-icon" aria-hidden="true">
-          <svg class="solid" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10.5-6.5z" /></svg>
-        </span>
-        Live Demo<span class="visually-hidden"
-          >: {{ cs.name ?? cs.title.split(' — ')[0] }} (opens in a new tab)</span
-        >
-        <span class="pill-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
-        </span>
-      </a>
     }
     @if (cs.context; as ctx) {
       <div class="cs-stages">
@@ -196,7 +198,7 @@
 
   <div class="container cs-list">
     <article class="card case">
-      <div class="case-grid">
+      <div class="case-summary">
         <div class="case-col">
           <span class="kicker">The problem</span>
           <p>{{ cs.problem }}</p>
@@ -215,19 +217,18 @@
 
       @if (cs.gallery; as gallery) {
         <section class="case-part">
-          <h3 class="case-part-title">Inside the system</h3>
+          <h3 class="case-part-title">Inside the System</h3>
           @for (group of gallery; track group.title) {
             <div class="gallery-group">
               <h4 class="gallery-title">{{ group.title }}</h4>
               <p class="gallery-note">{{ group.note }}</p>
-              @if (group.example && cs.chips?.length) {
+              @if (group.examples?.length && cs.chips?.length) {
                 <ul class="app-list" aria-label="Apps built on the system">
                   @for (app of cs.chips; track app) {
-                    <li [class.is-example]="app === group.example">{{ app }}</li>
+                    <li [class.is-example]="group.examples!.includes(app)">{{ app }}</li>
                   }
                   <li class="app-more">and more</li>
                 </ul>
-                <p class="gallery-example"><b>Example</b> {{ group.example }}</p>
               }
               <div
                 class="gallery-grid"
@@ -260,7 +261,7 @@
 
       @if (cs.screens; as screens) {
         <section class="case-part">
-          <h3 class="case-part-title">Each screen: the original and my redesign</h3>
+          <h3 class="case-part-title">Each Screen: The Original and My Redesign</h3>
           <ol class="audit">
             @for (pair of screens; track pair.title; let i = $index) {
               <li class="audit-item" [id]="'screen-' + (i + 1)">
@@ -500,7 +501,7 @@
                     }
                   }
                   @if (pair.notes; as n) {
-                    <div class="case-grid pair-notes">
+                    <div class="case-summary pair-notes">
                       <div class="case-col">
                         <span class="kicker">The issue</span>
                         <p>{{ n.issue }}</p>
@@ -549,7 +550,7 @@
 
       @if (cs.progression; as progression) {
         <section class="case-part">
-          <h3 class="case-part-title">The original vs. each prototype</h3>
+          <h3 class="case-part-title">The Original vs. Each Prototype</h3>
           <div class="proto-tabs" role="tablist" aria-label="Prototypes">
             @for (p of progression; track p.src; let i = $index) {
               <button
@@ -613,7 +614,7 @@
 
               <div class="proto-notes">
                 <p class="proto-focus">{{ p.focus }}</p>
-                <h4 class="proto-solves-title">Issues solved</h4>
+                <h4 class="proto-solves-title">Issues Solved</h4>
                 <ul class="proto-solves">
                   @for (s of p.solves; track s.text) {
                     <li>
@@ -642,7 +643,7 @@
       @if (cs.audit; as audit) {
         <section class="case-part">
           <h3 class="case-part-title">
-            The audit: {{ audit.length }} issues and how the prototypes fix them
+            The Audit: {{ audit.length }} Issues and How the Prototypes Fix Them
           </h3>
           <ol class="audit">
             @for (item of audit; track item.title; let i = $index) {
@@ -686,6 +687,27 @@
               </li>
             }
           </ol>
+        </section>
+      }
+
+      @if (cs.decisions; as decisions) {
+        <section class="case-part">
+          <h3 class="case-part-title">Key Decisions</h3>
+          <div class="case-summary">
+            @for (d of decisions; track d.title) {
+              <div class="case-col">
+                <span class="kicker">{{ d.title }}</span>
+                <p>{{ d.text }}</p>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      @if (cs.next) {
+        <section class="case-part">
+          <h3 class="case-part-title">What I’d Do Next</h3>
+          <p class="case-next">{{ cs.next }}</p>
         </section>
       }
 

@@ -15,7 +15,7 @@ export class CaseStudy {
   protected readonly cs = computed(() => caseStudies[this.index()]);
   /** The gallery already lists the chips as apps, so the closing chip row would repeat them. */
   protected readonly chipsInGallery = computed(
-    () => this.cs().gallery?.some((group) => group.example) ?? false,
+    () => this.cs().gallery?.some((group) => group.examples?.length) ?? false,
   );
   protected readonly prev = computed(() => caseStudies[this.index() - 1]);
   protected readonly next = computed(() => caseStudies[this.index() + 1]);

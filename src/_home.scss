@@ -303,6 +303,11 @@
     padding-top: 5.5rem;
   }
 
+  /* The stats row already closes the hero with a line, so the first section can sit closer. */
+  .h-stats + .h-section {
+    padding-top: 3rem;
+  }
+
   .h-head {
     display: grid;
     gap: 1rem;

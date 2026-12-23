@@ -167,6 +167,10 @@ export interface CaseStudy {
   gallery?: GalleryGroup[];
   /** Screen-by-screen redesign: original on the left, new design on the right. */
   screens?: ScreenPair[];
+  /** Key decisions and why, shown after the gallery. */
+  decisions?: Principle[];
+  /** What I'd do next, shown last. */
+  next?: string;
 }
 
 export interface CaseContext {
@@ -206,8 +210,8 @@ export interface GalleryGroup {
   note: string;
   /** Show shots at their natural size, one per row on small screens (boards, sheets). */
   natural?: boolean;
-  /** One app shown as an example of many: the case study's chips are listed, this one highlighted. */
-  example?: string;
+  /** Apps shown as examples of many: the case study's chips are listed, these highlighted. */
+  examples?: string[];
   shots: Shot[];
 }
 
@@ -245,19 +249,19 @@ export const heroStats: Stat[] = [
 export const principles: Principle[] = [
   {
     title: 'Prototype Fast',
-    text: 'I turn ideas into clickable prototypes early, so users and stakeholders react to something real before anything gets built.',
+    text: 'I turn ideas into clickable prototypes early, so users and stakeholders react to something real before anything gets built. I start in Figma and other rapid-prototyping tools, and lately build high-fidelity prototypes in code with Claude.',
   },
   {
     title: 'Ship Production Code',
-    text: 'I build the design myself as accessible, responsive front-end code from reusable components, so what ships matches what was tested.',
+    text: 'I build the design myself in Angular, TypeScript and Tailwind CSS: accessible, responsive, reusable components wired to REST services, so what ships matches what was tested.',
   },
   {
     title: 'Measure and Improve',
-    text: 'I watch how people use what shipped, then improve usability, accessibility and speed based on evidence.',
+    text: 'I watch how people use what shipped, then improve usability, accessibility and speed based on evidence. On public websites that means GA4, Microsoft Clarity and Lighthouse; on internal apps, ongoing feedback from the people who use them every day. I collaborate with other departments, including marketing, so each improvement targets what their teams actually need.',
   },
   {
     title: 'Systemize',
-    text: 'One design system, so every new app starts consistent instead of from scratch.',
+    text: 'I designed and built one design system for our internal apps: color, type and spacing tokens, usage rules, and an Angular starter kit of shared components. Seven apps run on it, and every new one starts consistent instead of from scratch.',
   },
 ];
 
@@ -394,8 +398,8 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'doctree',
     number: '01',
-    title: 'Document Management System — from a collapsible tree to a one-click filter sidebar',
-    heading: 'From a collapsible tree\nto a one-click filter sidebar',
+    title: 'Document Management System — From a Collapsible Tree to a One-Click Filter Sidebar',
+    heading: 'From a Collapsible Tree\nto a One-Click Filter Sidebar',
     meta: 'Document management · Redesign · Angular rebuild',
     summary:
       'I redesigned an internal document management app and rebuilt its front end in Angular. The biggest change is how people find documents: instead of opening and closing a tree of groups, they pick a field, such as document type, customer account or sale order, check as many values as they need, and get one table.',
@@ -411,7 +415,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     demoUrl: dmsDemoUrl,
     context: {
-      heading: 'The app and the people who use it',
+      heading: 'The App and the People Who Use It',
       paragraphs: [
         'Document Management System stores the documents attached to records in the company’s ERP system, across more than 300 document types. People open it from a link in the ERP, find the documents for one record, review them, and accept or reject each one. Administrators decide which roles can see which document types.',
         'Access is role-based. Some people can see every document type, others only the types assigned to them, and a small group manages the settings. The original interface was built on a commercial grid component as a collapsible tree: documents grouped by type, each group expanded by hand.',
@@ -424,7 +428,7 @@ export const caseStudies: CaseStudy[] = [
           text: 'Filter sidebar and flat Documents table in place of the tree, plus new navigation and page frame, built in the existing server-rendered pages.',
         },
         {
-          title: 'Remove the paid grid',
+          title: 'Remove the Paid Grid',
           date: 'Oct 15',
           text: 'Replaced the commercial component library with my own table, so no license key or vendor CDN.',
         },
@@ -434,7 +438,7 @@ export const caseStudies: CaseStudy[] = [
           text: 'Rebuilt every page as typed components behind the same URLs, and fixed the bugs an audit turned up.',
         },
         {
-          title: 'Design system',
+          title: 'Design System',
           date: 'Oct 27',
           text: 'Design tokens and one shared style for buttons, cards, dialogs and search boxes.',
         },
@@ -463,7 +467,7 @@ export const caseStudies: CaseStudy[] = [
     screens: [
       {
         title:
-          'Biggest improvement · Finding documents: from opening and closing groups to checking boxes',
+          'Biggest Improvement · Finding Documents: From Opening and Closing Groups to Checking Boxes',
         featured: true,
         before: dtShot(
           'before-search-results',
@@ -502,7 +506,7 @@ export const caseStudies: CaseStudy[] = [
         },
       },
       {
-        title: 'Documents · The table didn’t say what needed review',
+        title: 'Documents · The Table Didn’t Say What Needed Review',
         before: dtShot(
           'before-search-results',
           'Original · Status icons and columns',
@@ -523,7 +527,7 @@ export const caseStudies: CaseStudy[] = [
       },
       dtPair(
         'nav-menu',
-        'Every page · Navigation was hidden and the header was noisy',
+        'Every Page · Navigation Was Hidden and the Header Was Noisy',
         {
           issue:
             'Pages were hidden in a side drawer. The header held four buttons in four colours, and the title repeated itself: “OMSG Document Management Service: OMSG DMS: Home”. The signed-in email floated below the header.',
@@ -535,7 +539,7 @@ export const caseStudies: CaseStudy[] = [
       ),
       dtPair(
         'home',
-        'Home · The search form buried its main action',
+        'Home · The Search Form Buried Its Main Action',
         {
           issue:
             'The form was split into four boxed groups under a large heading, and the Submit button was below the fold on a laptop screen.',
@@ -547,7 +551,7 @@ export const caseStudies: CaseStudy[] = [
       ),
       dtPair(
         'edit',
-        'Documents · Two separate pop-ups became one edit panel',
+        'Documents · Two Separate Pop-Ups Became One Edit Panel',
         {
           issue:
             'The pencil icon opened a dropdown menu over the status column. It mixed two kinds of options. Status actions ran straight from the menu: Approve, Cancel Approval, and Reject with a reason (Insufficient Information, Illegible or Incorrect Document provided). Change Document Type and Add Document Properties each opened their own pop-up instead. So reviewing one document could mean opening the menu three times: once for the type, once for the properties, once for the decision. The properties pop-up (“Add New Document Properties”) also opened with every field empty and an Add button, so a correction was entered as a new set of properties rather than an edit of the existing values. I found this in an audit of every behaviour on the page before the rebuild.',
@@ -570,7 +574,7 @@ export const caseStudies: CaseStudy[] = [
       ),
       dtPair(
         'upload',
-        'Documents · Uploads looked successful even when they failed',
+        'Documents · Uploads Looked Successful Even When They Failed',
         {
           issue:
             'The upload dialog scrolled inside itself, the File field was below its fold, and the type was a plain dropdown of about 300 options. Any server response closed the dialog as if the upload had worked.',
@@ -589,7 +593,7 @@ export const caseStudies: CaseStudy[] = [
       ),
       dtPair(
         'admin-home',
-        'Administration · The admin landing page didn’t explain itself',
+        'Administration · The Admin Landing Page Didn’t Explain Itself',
         {
           issue:
             'A large green tile sat next to three blue buttons in a different style, with nothing to say what each one managed.',
@@ -601,7 +605,7 @@ export const caseStudies: CaseStudy[] = [
       ),
       dtPair(
         'document-types',
-        'Administration · Admin tables had no count, no Add button and a typo',
+        'Administration · Admin Tables Had No Count, No Add Button and a Typo',
         {
           issue:
             'The grids had a filter icon on every column but no record count and no visible way to add an entry. One header read “Acccess Level”.',
@@ -624,7 +628,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       ),
       {
-        title: 'People without a role · A blank “Forbidden” page for new users',
+        title: 'People Without a Role · A Blank “Forbidden” Page for New Users',
         beforeNote: 'A blank page with only the word “Forbidden”',
         after: dtShot(
           'after-no-access',
@@ -644,8 +648,8 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'mas-inventory',
     number: '02',
-    title: 'MAS Inventory — redesigning the sales team’s vehicle search',
-    heading: 'Redesigning the sales team’s vehicle search',
+    title: 'MAS Inventory — Redesigning the Sales Team’s Vehicle Search',
+    heading: 'Redesigning the Sales Team’s Vehicle Search',
     meta: 'UX audit · Prototyping · Design system',
     summary:
       'A 10-point UX audit of the sales team’s vehicle search, and four prototypes that fix it.',
@@ -681,7 +685,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     audit: [
       {
-        title: 'Badges cover the vehicle photo',
+        title: 'Badges Cover the Vehicle Photo',
         problem:
           '“MAS Special”, “Clearance”, “Low mileage” and “New arrival” sit on top of the image and pile up, clashing with the dealer banner already printed in the photos.',
         fix: 'The photo keeps one round NEW / PRE-OWNED marker in the same spot on every card. Marketing badges move into the text as small labeled pills beside the model line.',
@@ -689,7 +693,7 @@ export const caseStudies: CaseStudy[] = [
         after: detail('badges-after', 525, 175),
       },
       {
-        title: 'Price is far from the vehicle name',
+        title: 'Price Is Far From the Vehicle Name',
         problem:
           'The name is at the left of the card and the price is in a separate column on the far right, so matching a car to its price means reading across the whole card.',
         fix: 'Name and price share one header bar, so each card reads as one line: “2026 Chrysler Voyager … $44,542”.',
@@ -698,7 +702,7 @@ export const caseStudies: CaseStudy[] = [
         wide: true,
       },
       {
-        title: 'Pricing details change from card to card',
+        title: 'Pricing Details Change From Card to Card',
         problem:
           'One card shows only savings, one shows the price alone, and one shows MSRP plus savings, so sales staff can’t compare deals at a glance.',
         fix: 'Every card shows the same three things in the same place: price, MSRP with destination, and a green “Save $X” chip.',
@@ -706,7 +710,7 @@ export const caseStudies: CaseStudy[] = [
         after: detail('pricing-after', 207, 222),
       },
       {
-        title: 'Specs run together as one line of text',
+        title: 'Specs Run Together as One Line of Text',
         problem:
           '“10,532 mi AWD 6 Cylinder Engine ● Black 23/32 mpg” has no structure, so comparing cars down the list is slow.',
         fix: 'Mileage, drivetrain and mpg become fixed-width chips that line up from card to card. Engine and color get their own rows with icons.',
@@ -714,7 +718,7 @@ export const caseStudies: CaseStudy[] = [
         after: detail('specs-after', 360, 72),
       },
       {
-        title: 'Stock number, VIN and arrival date are fine print',
+        title: 'Stock Number, VIN and Arrival Date Are Fine Print',
         problem:
           'They’re tiny grey text that wraps mid-phrase, yet staff look them up constantly. (Blurred here.)',
         fix: 'A labeled Stock / VIN / Arrived column with copy buttons. Days in stock is color-coded: amber for aging inventory, teal for new arrivals.',
@@ -722,7 +726,7 @@ export const caseStudies: CaseStudy[] = [
         after: detail('stock-after', 340, 72),
       },
       {
-        title: 'The location layout breaks',
+        title: 'The Location Layout Breaks',
         problem:
           'The pin icon sits alone on one line with the address wrapped below it, and on/off-base status is a separate tag at the top of the card.',
         fix: 'One row holds the PX On-Base / AX Off-Base tag, the pin, the city and the facility.',
@@ -731,7 +735,7 @@ export const caseStudies: CaseStudy[] = [
         wide: true,
       },
       {
-        title: 'The filter sidebar is clipped and shows internal codes',
+        title: 'The Filter Sidebar Is Clipped and Shows Internal Codes',
         problem:
           'Inventory counts are cut off (“Used (”), the sidebar scrolls sideways, and database codes like MAS_ON_BASE show to users.',
         fix: 'A base dropdown plus an All / New / Used toggle whose counts fit. Sections open and close, less-used filters start closed, and makes with zero vehicles are greyed out.',
@@ -739,19 +743,19 @@ export const caseStudies: CaseStudy[] = [
         after: detail('filters-after', 220, 130),
       },
       {
-        title: 'The price filter needs typing',
+        title: 'The Price Filter Needs Typing',
         problem: 'Empty min and max boxes give no hint of the price range in stock.',
         fix: 'A range slider preset to the inventory’s real range, $24,980 to $68,450.',
         before: detail('slider-before', 278, 80),
         after: detail('slider-after', 220, 90),
       },
       {
-        title: 'Few vehicles fit on screen',
+        title: 'Few Vehicles Fit on Screen',
         problem: 'Each card is about 255px tall, so only about 2½ vehicles fit in one screen.',
         fix: 'Tighter cards show 4 to 4½ vehicles in about the same height — around 60% more per screen, with no information lost. Compare the full screens above.',
       },
       {
-        title: 'Weak branding and floating actions',
+        title: 'Weak Branding and Floating Actions',
         problem:
           'The white header has no brand mark, and the PDF and View vehicle buttons float at the bottom of a tall price column.',
         fix: 'A navy header with a logo and the search inside it. A small PDF icon button sits beside the primary “View Vehicle ›” button at the bottom-right of each card.',
@@ -845,7 +849,7 @@ export const caseStudies: CaseStudy[] = [
       {
         src: `${inv}prototype-4.webp`,
         label: 'Prototype 4 · Daily use',
-        tab: 'Daily use',
+        tab: 'Daily Use',
         caption:
           'Copy buttons for Stock and VIN, color-coded stock age, badges beside the model line, and savings right under the price.',
         width: 1213,
@@ -874,22 +878,38 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'design-system',
     number: '03',
-    title: 'Design System — one shared system behind seven internal apps',
+    title: 'Design System — One Shared System Behind Seven Internal Apps',
     name: 'Design System',
-    heading: 'A design system for internal applications',
+    heading: 'A Design System for Internal Applications',
     meta: 'Design system · Angular · Claude AI',
     summary: 'One shared design system and Angular starter kit, now behind seven internal apps.',
+    lede: 'The company moved to Microsoft Dynamics 365 and is replacing its legacy internal apps with new ones built around it. With many apps being rebuilt at once, we needed them to look and work the same, so I designed and built one shared design system and Angular starter kit. Seven apps run on it, and building a simple app, from design through development, went from at least two to three months to under one.',
     facts: [
       { label: 'My role', value: 'Designed and built it end to end' },
       { label: 'Team', value: 'Solo' },
       { label: 'Stack', value: 'Angular, Tailwind CSS, Claude AI' },
     ],
     problem:
-      'Internal apps were built one at a time with no shared standard. Every app looked and behaved differently, and hand-copied button and status-pill markup had spread across about 10 feature files.',
+      'The company started moving to Microsoft Dynamics 365 last year, and every legacy app is being rebuilt to work with it. Those apps had been built one at a time with no shared standard: each looked and behaved differently, and even a simple one took at least two to three months to design and build. Rebuilding every app that way would repeat both the inconsistency and the cost.',
     approach:
       'Designed and built the system end to end in Claude AI — brand, color, type, spacing, tokens and usage rules. Extracted a portable starter kit from the Customer Order Inquiry tool with five shared Angular components: button, badge, section card, field list and progress steps.',
     result:
-      'Seven internal applications now run on the system, with more in development — and every new app starts from the same kit.',
+      'Building a simple app, from design through development, dropped from at least two to three months to under one month. Seven of the new apps run on the system so far, more are in development, and every new one starts from the same kit.',
+    decisions: [
+      {
+        title: 'Closed Sets, Not Free Values',
+        text: 'Every color, font size, radius and gap comes from a named list. Arbitrary values like text-[13px] had been the biggest source of drift between apps, so the rule is to round to the nearest step, or add a step on purpose, never inline a new one.',
+      },
+      {
+        title: 'Extracted From a Shipped App',
+        text: 'I didn’t design the system in the abstract. I built Customer Order Inquiry first, then pulled out the tokens and components it actually used. Every value in the kit was already working in a real app before it became a rule.',
+      },
+      {
+        title: 'Rules Written for People and for AI',
+        text: 'The kit ships with a CLAUDE.md file of usage rules, including a component-first rule: use the shared Button or Badge before writing markup. Developers and Claude read the same rules, so AI-assisted code stays on the system too.',
+      },
+    ],
+    next: 'Next, I’d bring every text and status color up to WCAG AA contrast (the footnote grey and two status colors fall short today), add visible focus states to the shared components, and publish the kit as a versioned package so apps get updates instead of copies.',
     chips: [
       'Custom Email System',
       'Customer Order Inquiry',
@@ -943,39 +963,31 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: 'In use: seven internal applications',
-        note: 'The system runs behind seven internal applications, from order lookups to dashboards. Below is one example, Customer Order Inquiry: the reference app the starter kit was extracted from. Staff find a customer, pick an order and read its vehicle, shipping, financial and activity detail. Shown with sample data.',
-        example: 'Customer Order Inquiry',
+        title: 'In Use: Four Apps on the System',
+        note: 'Four different apps with different jobs, but the same look and feel, built from the same reusable components. Shown with sample data.',
+        examples: ['Customer Order Inquiry', 'Document Management', 'Task List'],
         shots: [
           dsShot(
-            'app-landing',
-            'Landing',
-            'Search by customer number or name, with three cards explaining the flow.',
-          ),
-          dsShot(
             'app-summary',
-            'Account summary',
-            'One card per order, with a FieldList and a progress column.',
+            'Customer Order Inquiry',
+            'Look up a customer’s orders: one card per order, with a FieldList and a progress column. The starter kit was extracted from this app.',
+          ),
+          {
+            src: 'images/doctree/after-search-results.webp',
+            label: 'Document Management',
+            caption: 'Find and review documents: a filter sidebar and one results table.',
+            width: 2162,
+            height: 1352,
+          },
+          dsShot(
+            'app-task-list',
+            'Task List',
+            'Work through a task queue: filters, Button variants and status color.',
           ),
           dsShot(
-            'app-vehicle',
-            'Vehicle details',
-            'Options and codes, a status pill and the ProgressSteps bar.',
-          ),
-          dsShot(
-            'app-financials',
-            'Financials',
-            'Financing, pricing and the AR ledger. Every figure is set in IBM Plex Mono.',
-          ),
-          dsShot(
-            'app-activity',
-            'Activity',
-            'Tasks, documents, mail history and comments, in tabs with a segmented control.',
-          ),
-          dsShot(
-            'app-comments',
-            'Comments',
-            'Add a note to the order and read earlier ones, each with its author and date.',
+            'app-mas-inventory',
+            'MAS Inventory',
+            'Search vehicles in stock: a filter sidebar and vehicle cards with price, specs and location.',
           ),
         ],
       },
@@ -1110,7 +1122,7 @@ export const caseCards: CaseCard[] = [
   {
     id: 'design-system',
     title: 'A Design System for Internal Applications',
-    text: 'One shared design system and Angular starter kit, now behind seven internal apps. New apps start consistent instead of from scratch.',
+    text: 'One shared design system and Angular starter kit for the apps being rebuilt for Dynamics 365. A simple app now takes under a month to design and build, down from 2–3 months.',
     shot: {
       src: 'images/design-system/foundations-color.webp',
       label: 'Design system',

@@ -324,6 +324,44 @@ a.pill.pill-orange {
   }
 }
 
+/* Case study Live Demo: deep orange at rest, with a white icon circle. On hover the light orange
+   of the other orange pills sweeps in: deep orange text and an orange icon circle. */
+a.pill.pill-orange.cs-demo {
+  background: var(--accent-hover);
+  color: #fff;
+  transition: box-shadow 0.2s;
+
+  &::before {
+    background: var(--accent-soft);
+  }
+
+  .pill-icon {
+    background: #fff;
+    color: var(--accent-hover);
+  }
+
+  .pill-arrow {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-hover);
+    box-shadow: 0 4px 12px rgba(154, 52, 18, 0.18);
+
+    .pill-icon {
+      background: var(--mark);
+      color: #fff;
+    }
+
+    .pill-arrow {
+      border-color: color-mix(in srgb, var(--accent-hover) 35%, transparent);
+      color: var(--accent-hover);
+    }
+  }
+}
+
 .pill-icon {
   transition:
     background-color 0.2s,
@@ -460,6 +498,32 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 32px;
+}
+
+/* Problem, approach and result, and the key decisions: one row each, label on the left and text
+   on the right; on phones the label sits above the text. */
+.case-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+
+  .case-col {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 8px 32px;
+    align-items: baseline;
+  }
+
+  /* Pull the shaded box out by its padding so its text lines up with the rows above. */
+  .case-result {
+    margin: 0 -20px;
+  }
+
+  @media (max-width: 640px) {
+    .case-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }
 
 .case-col {
@@ -653,12 +717,25 @@ h2 {
   h1 {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(36px, 4.5vw, 56px);
-    line-height: 1.05;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.15;
     letter-spacing: -0.02em;
   }
 }
 
+
+.cs-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+
+  .cs-demo {
+    align-self: flex-end;
+    margin: 0;
+  }
+}
 
 .cs-heading {
   white-space: pre-line;
@@ -749,9 +826,26 @@ h2 {
     line-height: 1.55;
     color: var(--ink);
   }
+
+  /* Tablets and phones: one fact per row, label on the left and value on the right. */
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+
+    > div {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
 }
 
-/* Live demo link under the facts row. */
+/* Live demo link beside the case study title. */
 .cs-demo {
   align-self: flex-start;
   justify-self: start;
@@ -761,6 +855,10 @@ h2 {
 
 .cs-hero-shot {
   margin-top: 16px;
+}
+
+.case-next {
+  max-width: 72ch;
 }
 
 .audit-item {
@@ -943,8 +1041,17 @@ h2 {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  /* Four in a row on wide screens, two by two on tablets, one per row on phones. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   li {
     display: flex;
@@ -973,7 +1080,7 @@ h2 {
   margin-top: 8px;
   padding: 24px 28px;
   border-radius: 14px;
-  background: var(--soft);
+  background: #e9ebe7;
   line-height: 1.6;
 }
 
@@ -1303,26 +1410,35 @@ h2 {
 
 .story-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
 
   & + & {
     padding-top: 32px;
     border-top: 1px solid var(--line);
   }
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
 }
 
+/* Under the screenshot: the issue or change on the left, the steps on the right; stacked on phones. */
 .story-text {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 32px;
+  align-items: start;
   min-width: 0;
+
+  &:empty {
+    display: none;
+  }
+
+  > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
 
   p {
     font-size: 15px;
@@ -1573,35 +1689,16 @@ h2 {
   }
 }
 
-.gallery-example {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-
-  b {
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  &::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
-}
-
+/* Two screenshots per row from tablet width up, one per row on phones. */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   align-items: start;
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .gallery-grid-boards {
