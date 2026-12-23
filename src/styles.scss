@@ -141,8 +141,8 @@ svg {
 
 .nav {
   min-height: 64px;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  padding-top: 13px;
+  padding-bottom: 6px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -202,6 +202,41 @@ svg {
   }
 }
 
+/* Hamburger button: only on small screens. */
+.nav-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  /* The negative margin lines the three bars up with the page text edge (the bars start 14.67px
+     into the 44px tap area); the hover tint shows the tap area. */
+  margin-left: -14.67px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  &:hover {
+    background: var(--soft);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
 /* ---------- Buttons ---------- */
 
 .actions {
@@ -210,55 +245,137 @@ svg {
   gap: 12px;
 }
 
-.btn {
+
+/* ---------- Pill buttons ----------
+   Every button on the site: a warm charcoal pill with an orange icon circle, the label, and an arrow
+   in a ring for what happens next. */
+a.pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  text-decoration: none;
+  gap: 0.6rem;
+  padding: 5px 6px 5px 5px;
+  border-radius: 999px;
+  background: #36322f; /* warm charcoal, a shade darker than the headline */
+  color: #fff;
   font-weight: 600;
-  font-size: 15px;
-  /* Every button hovers the same way: a soft shadow, no color change, no movement. */
-  transition: box-shadow 0.15s;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  /* The fill below sits behind the icon and label but inside the pill. */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
-  &:hover {
-    box-shadow: 0 6px 20px rgba(17, 20, 24, 0.25);
+  /* Hover: deep orange sweeps across from left to right, and the icon circle turns white. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent-hover);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
   }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .pill-icon {
+      background: #fff;
+      color: var(--accent-hover);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+}
+
+/* Read More and Live Demo: light orange at rest with deep orange text. On hover they match the
+   other buttons: deep orange sweeps in and the icon circle turns white. */
+a.pill.pill-orange {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+
+  .pill-arrow {
+    border-color: color-mix(in srgb, var(--accent-hover) 35%, transparent);
+    color: var(--accent-hover);
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+
+    .pill-arrow {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+  }
+}
+
+.pill-icon {
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mark);
+  color: #fff;
+  flex-shrink: 0;
 
   svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
+  }
+
+  svg.solid {
+    fill: currentColor;
+    stroke: none;
   }
 }
 
-.btn-dark {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-  &:hover {
-    color: var(--bg);
-  }
+.pill-pdf {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
-/* Orange call to action: Let's talk and Read case study */
-.btn-accent {
-  background: var(--accent);
-  border-color: var(--accent);
+.pill-arrow {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
-  &:hover {
-    color: #fff;
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
   }
 }
 
-.btn-outline {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  &:hover {
-    color: var(--ink);
+/* No sweep for people who turn animation off: the fill appears at once. */
+@media (prefers-reduced-motion: reduce) {
+  a.pill::before,
+  .pill-icon {
+    transition: none;
   }
 }
 
@@ -632,6 +749,14 @@ h2 {
     line-height: 1.55;
     color: var(--ink);
   }
+}
+
+/* Live demo link under the facts row. */
+.cs-demo {
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  margin-top: 20px;
 }
 
 .cs-hero-shot {
@@ -1697,27 +1822,83 @@ h2 {
   color: var(--ink-2);
 }
 
-/* ---------- Small screens ---------- */
-
-@media (max-width: 640px) {
-  /* Two rows: name, then the page links. */
+/* Below 960px the links no longer fit beside the name: they fold into the hamburger menu,
+   which opens as a list under the header row, with each dropdown expanding in place. */
+@media (max-width: 960px) {
+  /* Menu button on the left, the name right after it. */
   .nav {
-    row-gap: 2px;
+    justify-content: flex-start;
+    column-gap: 14px;
   }
+
+  .nav-toggle {
+    display: grid;
+  }
+
+  /* The open menu floats over the page under the header instead of pushing the page down.
+     .nav is position: relative, so left/right 0 spans the full header width. */
   .nav-links {
-    gap: 0 16px;
-    font-size: 14px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px 24px 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 32px rgba(17, 20, 24, 0.12);
+    font-size: 16px;
+    /* Long open dropdowns scroll inside the menu on short screens. */
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+
+    &.is-open {
+      display: flex;
+    }
+
+    > a,
+    .nav-menu-button {
+      width: 100%;
+      padding: 12px 2px;
+    }
+
+    .nav-menu-button {
+      justify-content: space-between;
+    }
   }
-  /* Dropdown spans the header width so it never runs off screen */
+
   .nav-menu {
     position: static;
   }
+
   .nav-dropdown {
-    left: 16px;
-    right: 16px;
-    top: calc(100% - 8px);
+    position: static;
     width: auto;
+    padding: 0 0 8px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+
+    a {
+      padding: 10px 12px;
+    }
   }
+
+  .nav-dropdown--narrow {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
   .cs-pager-next {
     grid-column: auto;
   }

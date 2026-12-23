@@ -13,11 +13,10 @@ export interface Principle {
 /** A row in the home page's "Selected work" index. */
 export interface WebWork {
   title: string;
-  kind: string;
   description: string;
   stack: string[];
   /** Sites shown as clickable thumbnails at the bottom of the card, e.g. each blog. */
-  links?: { label: string; url: string; domain: string; thumb: string }[];
+  links?: { label: string; url: string; thumb: string }[];
   /** Platforms shown as numbered tiles at the bottom of the card, oldest first. */
   platforms?: string[];
   url?: string;
@@ -33,9 +32,10 @@ export interface FeaturedCase {
   heading: string;
   summary: string;
   /** The same task walked through before and after the redesign. */
-  task: { before: string[]; beforeNote: string; after: string[]; afterNote: string };
+  task: { before: string[]; after: string[] };
   compare: { before: Shot; after: Shot };
-  results: { value: string; label: string }[];
+  /** Live demo of the app, linked beside Read More. */
+  demoUrl: string;
 }
 
 /** A smaller case study card on the home page. */
@@ -48,7 +48,6 @@ export interface CaseCard {
 }
 
 export interface InternalApp {
-  eyebrow: string;
   title: string;
   description: string;
   tags: string[];
@@ -65,8 +64,16 @@ export interface Demo {
   url: string;
 }
 
+/** Opens on a sample customer's documents, where the filter sidebar is. */
+const dmsDemoUrl = 'demos/document-management/#/customers/C10042817/documents';
+
 /** Live demos. To add one: copy its build into public/demos/<name>/ and add an entry here. */
 export const demos: Demo[] = [
+  {
+    title: 'Document Management System',
+    description: 'Find, review and accept the documents on a record',
+    url: dmsDemoUrl,
+  },
   {
     title: 'Customer Order Inquiry',
     description: 'A customer’s orders, shipping and payments on one page',
@@ -138,6 +145,8 @@ export interface CaseStudy {
   lede?: string;
   /** Callout beside the lede that names the headline change and links to the first screen. */
   keyChange?: { lead: string; text: string; link: string };
+  /** Link to a live demo of the app, shown under the facts row. */
+  demoUrl?: string;
   /** Role, stack, timeline and team, shown in a row under the intro. */
   facts?: { label: string; value: string }[];
   /** Large screenshot at the end of the page header. */
@@ -235,15 +244,15 @@ export const heroStats: Stat[] = [
 
 export const principles: Principle[] = [
   {
-    title: 'Prototype fast',
+    title: 'Prototype Fast',
     text: 'I turn ideas into clickable prototypes early, so users and stakeholders react to something real before anything gets built.',
   },
   {
-    title: 'Ship production code',
+    title: 'Ship Production Code',
     text: 'I build the design myself as accessible, responsive front-end code from reusable components, so what ships matches what was tested.',
   },
   {
-    title: 'Measure and improve',
+    title: 'Measure and Improve',
     text: 'I watch how people use what shipped, then improve usability, accessibility and speed based on evidence.',
   },
   {
@@ -255,7 +264,6 @@ export const principles: Principle[] = [
 export const webWork: WebWork[] = [
   {
     title: 'MAS Website',
-    kind: 'Public · Full site',
     description:
       'The car-buying program for U.S. military and State Department personnel serving overseas. I build every page, from vehicle shopping and trade-ins to order tracking, with content from Contentful and live data from REST APIs.',
     stack: ['Angular', 'TypeScript', 'Bootstrap', 'Contentful', 'REST APIs'],
@@ -265,7 +273,6 @@ export const webWork: WebWork[] = [
   },
   {
     title: 'IAS Website',
-    kind: 'Public · Bilingual',
     description:
       'I took this site bilingual. With Angular localization, I launched a full Spanish version of every page from the same codebase as the English site, so newcomers buying a car in the U.S. can shop in their own language.',
     stack: [
@@ -281,35 +288,30 @@ export const webWork: WebWork[] = [
     screenshot: 'images/ias-home.jpg',
   },
   {
-    title: 'Company intranet',
-    kind: 'Internal · 3 platforms',
+    title: 'Company Intranet',
     description:
       'The company’s internal site for employees. I’ve built it three times on three platforms as the business and its technology evolved, and keep adding sections as needs change.',
     platforms: ['IBM WebSphere', 'Microsoft SharePoint', 'Liferay + WildFly'],
     stack: [],
   },
   {
-    title: 'Company blogs',
-    kind: 'Public · 3 blogs',
+    title: 'Company Blogs',
     description:
-      'Public blogs for the company’s brands. I develop and maintain their templates, themes and plugins, keeping design, functionality and performance consistent across all of them.',
+      'Public WordPress blogs for the company’s brands. I develop and maintain their templates, themes and plugins, keeping design, functionality and performance consistent across all of them.',
     links: [
       {
         label: 'IAS Blog',
         url: 'https://blog.intlauto.com/',
-        domain: 'blog.intlauto.com',
         thumb: 'images/blogs/ias-blog.jpg',
       },
       {
         label: 'MAS Blog',
         url: 'https://blog.militaryautosource.com/',
-        domain: 'blog.militaryautosource.com',
         thumb: 'images/blogs/mas-blog.jpg',
       },
       {
         label: 'Relocate USA',
         url: 'https://relocateusa.com/',
-        domain: 'relocateusa.com',
         thumb: 'images/blogs/relocate-usa.jpg',
       },
     ],
@@ -319,7 +321,6 @@ export const webWork: WebWork[] = [
 
 export const apps: InternalApp[] = [
   {
-    eyebrow: 'Customers & sales',
     title: 'Customer Order Inquiry',
     description:
       'A read-only tool that puts a customer’s orders, shipping, payments and history on one page, so staff can answer a call without switching between four systems. The company design system’s starter kit was extracted from it.',
@@ -327,7 +328,6 @@ export const apps: InternalApp[] = [
     demoUrl: 'demos/customer-order-inquiry/',
   },
   {
-    eyebrow: 'Customer communication',
     title: 'Custom Email System',
     description:
       'Staff pick an order and an approved template, and the email fills in the customer and order details before it’s sent. Editors build and manage the templates themselves, and every sent email is logged against its order.',
@@ -335,7 +335,6 @@ export const apps: InternalApp[] = [
     demoUrl: 'demos/on-demand-email-system/',
   },
   {
-    eyebrow: 'Workflow',
     title: 'Task Management System',
     description:
       'Replaces the legacy BPM task list for 500+ people in Accounting, Finance and Logistics. Staff claim work from their team queue, open several tasks side by side in tabs, leave notes, and release or reassign what they can’t finish. Sign-in runs through a server-side session, so the browser never holds a token.',
@@ -399,8 +398,18 @@ export const caseStudies: CaseStudy[] = [
     heading: 'From a collapsible tree\nto a one-click filter sidebar',
     meta: 'Document management · Redesign · Angular rebuild',
     summary:
-      'I redesigned an internal document management app and rebuilt its front end in Angular. The biggest change is how people find documents: instead of opening and closing a tree of groups, they tick the document types they want and get one table.',
-    lede: 'I redesigned an internal document management app and rebuilt its front end in Angular. The biggest change is how people find documents. Instead of opening and closing a tree of groups, they tick the document types they want and get one table. Along the way, editing stopped creating duplicate records, and every existing link kept working.',
+      'I redesigned an internal document management app and rebuilt its front end in Angular. The biggest change is how people find documents: instead of opening and closing a tree of groups, they pick a field, such as document type, customer account or sale order, check as many values as they need, and get one table.',
+    lede: 'I redesigned an internal document management app and rebuilt its front end in Angular. The biggest change is how people find documents. Instead of opening and closing a tree of groups, they pick a field, such as document type, customer account or sale order, check as many values as they need, and get one table. Along the way, editing stopped creating duplicate records, and every existing link kept working.',
+    facts: [
+      { label: 'My role', value: 'UX design and front-end development' },
+      {
+        label: 'Team',
+        value: 'Me and 3–4 developers, working with the staff who review documents every day',
+      },
+      { label: 'Timeline', value: 'Sept 3 – Oct 27, about 8 weeks' },
+      { label: 'Stack', value: 'Angular, TypeScript, Tailwind CSS' },
+    ],
+    demoUrl: dmsDemoUrl,
     context: {
       heading: 'The app and the people who use it',
       paragraphs: [
@@ -434,14 +443,14 @@ export const caseStudies: CaseStudy[] = [
     heroShot: dtShot(
       'after-search-results',
       'The Documents page today',
-      'Document types are checkboxes in the sidebar on the left, and the results fill one table.',
+      'The sidebar on the left filters by document type or any other field. Check as many values as you need, and the results fill one table.',
     ),
     problem:
       'Document Management System stores the documents attached to ERP records across more than 300 document types. People open it from a link in the ERP, find the documents for one record, review them, and accept or reject each one. The original grouped documents in a collapsible tree, one group per type, so finding anything meant expanding a group, scanning it, collapsing it and moving to the next. Status icons had no labels, editing created duplicate records, and failed uploads looked successful.',
     approach:
-      'A filter sidebar replaced the collapsible tree: every document type is a checkbox with its document count, and one click shows one type or several together in the same table. I worked in four stages, each shippable on its own: the redesign on the existing pages, replacing the paid grid with my own table, rebuilding every page in Angular (strict TypeScript, signals) behind the same URLs, and a small design system. Before the rebuild I audited every behaviour of the old pages, so each one was kept or fixed on purpose.',
+      'A filter sidebar replaced the collapsible tree. People choose a field to filter by (document type, status, customer account, sale order, invoice, vendor, purchase order, product or VIN), and every value is a checkbox with its document count, so they can check one value or any number together and see them in one table. Above the table, tabs for To Review, Rejected, Accepted and All are always on screen with their counts, so people always see each document’s review state and know their next step. Editing moved from a dropdown menu, where status actions sat beside two options that each opened their own pop-up (one for the document type, one for properties), into a single side panel. I worked in four stages, each shippable on its own: the redesign on the existing pages, replacing the paid grid with my own table, rebuilding every page in Angular (strict TypeScript, signals) behind the same URLs, and a small design system. Before the rebuild I audited every behaviour of the old pages, so each one was kept or fixed on purpose.',
     result:
-      'Finding documents of two types went from a six-step open-scan-close loop to two steps: tick both types, read one table. Editing no longer creates duplicate records, all 11 Documents URLs still work so ERP links are untouched, and no paid UI libraries remain. 1,056 automated tests cover the new code at 100% line, branch and function coverage.',
+      'Finding documents across several types went from an open-scan-close loop repeated for every type to two steps: check the types you need, read one table. Editing no longer creates duplicate records, all 11 Documents URLs still work so ERP links are untouched, and no paid UI libraries remain. 1,056 automated tests cover the new code at 100% line, branch and function coverage.',
     chips: [
       'UX research',
       'Interaction design',
@@ -454,7 +463,7 @@ export const caseStudies: CaseStudy[] = [
     screens: [
       {
         title:
-          'Biggest improvement · Finding documents: from opening and closing groups to ticking a box',
+          'Biggest improvement · Finding documents: from opening and closing groups to checking boxes',
         featured: true,
         before: dtShot(
           'before-search-results',
@@ -464,7 +473,7 @@ export const caseStudies: CaseStudy[] = [
         after: dtShot(
           'after-search-results',
           'Redesign · Filter sidebar',
-          'Every document type is a checkbox with a count. Tick one or several.',
+          'Pick a field to filter by, then check as many values as you need. Each value shows its count.',
         ),
         extras: [
           dtShot(
@@ -477,20 +486,19 @@ export const caseStudies: CaseStudy[] = [
           issue:
             'The original page grouped documents in a collapsible tree, one group per document type. To find something, people expanded a group, scanned it, collapsed it and moved to the next one. Looking at two or three types meant keeping several groups open and scrolling between them. Every search cost clicks and memory: which group was it in, and which groups had I already checked?',
           changed:
-            'I replaced the tree with a filter sidebar beside one flat table. Every document type is a checkbox, with its document count next to it. Tick one type to see only those documents, or tick several to see them together. Text search and a date range sit in the same sidebar. When the table needs more width, the sidebar collapses to a thin strip, and the browser remembers that choice.',
+            'I replaced the tree with a filter sidebar beside one flat table. A dropdown at the top of the sidebar sets what to filter by: document type, status, or any record field such as customer account, sale order, invoice, vendor, purchase order, product or VIN. Every value of that field is a checkbox with its document count. Check one value to see only those documents, or check as many as you need to see them together. Text search and a date range sit in the same sidebar. Whatever is filtered, the To Review, Rejected, Accepted and All tabs above the table stay in view and update their counts. When the table needs more width, the sidebar collapses to a thin strip, and the browser remembers that choice.',
           why: 'People choose what they want to see instead of digging for it. One click replaces an open-scan-close loop, the counts show where documents are before anyone clicks, and the table can take the full width whenever it’s needed. It saves physical effort (clicks and scrolling) and mental effort (remembering where you’ve been).',
         },
         steps: {
-          task: 'Finding documents of two types',
+          task: 'Finding documents of several types',
           before: [
             'Find the first type’s group in the tree.',
             'Expand it and scan the rows.',
             'Collapse it, or scroll past it.',
-            'Find the second type’s group.',
-            'Expand it and scan again.',
-            'Repeat for every other type, keeping track of which groups you’ve checked.',
+            'Repeat for every other type you need.',
+            'Keep track of which groups you’ve already checked.',
           ],
-          after: ['Tick both types in the sidebar.', 'Read one table.'],
+          after: ['Check every type you need in the sidebar.', 'Read one table.'],
         },
       },
       {
@@ -509,8 +517,8 @@ export const caseStudies: CaseStudy[] = [
           issue:
             'Status was shown by unlabelled icons, including two different ✕ marks. Nothing separated documents still waiting for review from finished ones. Columns ran off the right edge, there was no way to hide any of them, and raw keys such as customer_account_id appeared in a corner table.',
           changed:
-            'Tabs split documents by review state with counts: To Review 43, Rejected 8, Accepted 6, All 57. A legend names each status icon, and the page header uses readable labels. The first columns stay in place when the table scrolls sideways, empty cells show a dash, and a Columns menu (“11 of 11”) hides any column except Document.',
-          why: 'Reviewers start from “what still needs review”, every status has a name, and people decide how much table they need.',
+            'Tabs split documents by review state with counts: To Review 43, Rejected 8, Accepted 6, All 57. They sit above the table on every Documents page and keep their counts up to date as people filter. A legend names each status icon, and the page header uses readable labels. The first columns stay in place when the table scrolls sideways, empty cells show a dash, and a Columns menu (“11 of 11”) hides any column except Document.',
+          why: 'A document’s review state decides what happens to it next, so it is always in view: To Review waits for a decision, Rejected needs follow-up, and Accepted is done. Reviewers start from what still needs them, every status has a name, and people decide how much table they need.',
         },
       },
       dtPair(
@@ -539,23 +547,23 @@ export const caseStudies: CaseStudy[] = [
       ),
       dtPair(
         'edit',
-        'Documents · Editing covered the table and saved duplicate records',
+        'Documents · Two separate pop-ups became one edit panel',
         {
           issue:
-            'The pencil icon opened a context menu titled “Menu” that covered the status column. “Add Document Properties” opened an empty form, and saving it created a second record instead of updating the first. I found this in an audit of every behaviour on the page before the rebuild.',
+            'The pencil icon opened a dropdown menu over the status column. It mixed two kinds of options. Status actions ran straight from the menu: Approve, Cancel Approval, and Reject with a reason (Insufficient Information, Illegible or Incorrect Document provided). Change Document Type and Add Document Properties each opened their own pop-up instead. So reviewing one document could mean opening the menu three times: once for the type, once for the properties, once for the decision. The properties pop-up (“Add New Document Properties”) also opened with every field empty and an Add button, so a correction was entered as a new set of properties rather than an edit of the existing values. I found this in an audit of every behaviour on the page before the rebuild.',
           changed:
-            'A side panel shows the file name, upload date and uploader, then three sections: Document Type, Status (with the current status shown) and Document Properties. Each has its own Save. Fields come pre-filled, and Save updates the existing record.',
-          why: 'People edit what they can see, and no duplicate records pile up unnoticed.',
+            'The pencil now opens one side panel beside the table, with everything for that document in one place. It shows the file name, upload date and uploader, then three sections: Document Type, Status (an action list, with the current status shown) and Document Properties. People can pick an action and correct the properties without leaving the panel. Each section has its own Save, fields come pre-filled, and Save updates the existing record.',
+          why: 'Reviewing a document usually means checking its details and then deciding, so both belong together. One panel replaces the menu and its two pop-ups, the table stays visible beside it, and no duplicate records pile up unnoticed.',
         },
         [
-          'Step 1: the pencil opens a “Menu” over the status column.',
-          'One side panel next to the table: file details, then Document Type, Status and Document Properties, each pre-filled with its own Save.',
+          'Step 1: the pencil opens a dropdown: status actions run from the menu; Change Document Type and Add Document Properties each open a pop-up.',
+          'One side panel next to the table: actions and properties together, each section pre-filled with its own Save.',
         ],
         [
           dtShot(
             'before-properties',
             'Original · Properties form',
-            'Step 2: “Add Document Properties” opens an empty form; saving it adds a duplicate record.',
+            'Step 2: Add Document Properties opens its own pop-up, with every field empty and an Add button.',
           ),
         ],
         true,
@@ -641,6 +649,12 @@ export const caseStudies: CaseStudy[] = [
     meta: 'UX audit · Prototyping · Design system',
     summary:
       'A 10-point UX audit of the sales team’s vehicle search, and four prototypes that fix it.',
+    facts: [
+      { label: 'My role', value: 'UX audit, design and prototyping' },
+      { label: 'Team', value: 'Me and 3–4 developers, working with the sales team' },
+      { label: 'Timeline', value: 'Dec 2026 – ongoing' },
+      { label: 'Stack', value: 'Angular, TypeScript, Tailwind CSS' },
+    ],
     problem:
       'Promo badges covered the vehicle photos, and the price sat a full card-width away from the vehicle name. Pricing details changed from card to card, and Stock numbers and VINs were grey fine print. The filter sidebar clipped its own counts and showed database codes like MAS_ON_BASE. Only about 2½ vehicles fit on screen.',
     approach:
@@ -865,6 +879,11 @@ export const caseStudies: CaseStudy[] = [
     heading: 'A design system for internal applications',
     meta: 'Design system · Angular · Claude AI',
     summary: 'One shared design system and Angular starter kit, now behind seven internal apps.',
+    facts: [
+      { label: 'My role', value: 'Designed and built it end to end' },
+      { label: 'Team', value: 'Solo' },
+      { label: 'Stack', value: 'Angular, Tailwind CSS, Claude AI' },
+    ],
     problem:
       'Internal apps were built one at a time with no shared standard. Every app looked and behaved differently, and hand-copied button and status-pill markup had spread across about 10 feature files.',
     approach:
@@ -1035,56 +1054,49 @@ export const education: Degree[] = [
 
 export interface Scholarship {
   name: string;
-  school: string;
+  /** Who awarded it: a school or a company. */
+  from: string;
   years: string;
 }
 
 export const scholarships: Scholarship[] = [
   {
     name: 'Catheryne S. Franklin and Temple Foundation Centennial Scholarships',
-    school: 'UT Austin School of Information',
+    from: 'UT Austin School of Information',
     years: '2002–2008',
   },
-  { name: 'Dell Research Scholarship', school: 'UT Austin', years: '2002–2004' },
+  { name: 'Dell Research Scholarship', from: 'Dell Inc.', years: '2002–2004' },
 ];
 
 /* ---------- Home page: case studies and toolkit ---------- */
 
 export const featuredCase: FeaturedCase = {
   id: 'doctree',
-  label: 'Document management · Angular rebuild · 2026',
-  heading: 'From a collapsible tree to a one-click filter sidebar',
+  label: 'Document Management System',
+  heading: 'From a Collapsible Tree to a One-Click Filter Sidebar',
   summary:
-    'I redesigned an internal document management app used to review documents across 300+ types, then rebuilt its front end in Angular. Finding documents went from an open-scan-close loop to ticking a box. Along the way, editing stopped creating duplicate records and every existing link kept working.',
+    'I redesigned an internal document management app used to review documents across 300+ types, then rebuilt its front end in Angular. Finding documents went from an open-scan-close loop to checking boxes, by document type or any other field, with review-state tabs always in view.',
   task: {
-    beforeNote: '2 doc types',
     before: [
-      'Find the group',
+      'Find a type’s group',
       'Expand and scan',
       'Collapse',
-      'Find the next group',
-      'Expand and scan',
+      'Repeat for every type',
       'Remember what you checked',
     ],
-    afterNote: 'same task',
-    after: ['Tick both types', 'Read one table'],
+    after: ['Check the types you need', 'Read one table'],
   },
   compare: {
     before: dtShot('before-search-results', 'Before', 'A tree of groups, opened one at a time.'),
     after: dtShot('after-search-results', 'After', 'Filters, review tabs and one table.'),
   },
-  results: [
-    { value: '11 / 11', label: 'URLs unchanged, so ERP links kept working' },
-    { value: '1,056', label: 'automated tests, 100% coverage on new code' },
-    { value: '0', label: 'paid UI libraries after replacing the vendor grid' },
-    { value: '9', label: 'usability issues found and fixed' },
-  ],
+  demoUrl: dmsDemoUrl,
 };
 
 export const caseCards: CaseCard[] = [
   {
     id: 'mas-inventory',
-    title: 'MAS Inventory: redesigning the sales team’s vehicle search',
+    title: 'MAS Inventory: Redesigning the Sales Team’s Vehicle Search',
     text: 'A 10-point UX audit of the sales team’s vehicle search, and four prototypes that fix it.',
     shot: {
       src: 'images/inventory/prototype-4.webp',
@@ -1097,7 +1109,7 @@ export const caseCards: CaseCard[] = [
   },
   {
     id: 'design-system',
-    title: 'A design system for internal applications',
+    title: 'A Design System for Internal Applications',
     text: 'One shared design system and Angular starter kit, now behind seven internal apps. New apps start consistent instead of from scratch.',
     shot: {
       src: 'images/design-system/foundations-color.webp',
@@ -1120,19 +1132,19 @@ export interface SkillGroup {
 
 export const toolkit: SkillGroup[] = [
   {
-    group: 'UX/UI design & prototyping',
+    group: 'UX/UI Design & Prototyping',
     note: 'Wireframes, visual design and clickable prototypes.',
     key: ['Figma'],
     more: ['Balsamiq', 'Photoshop', 'Illustrator'],
   },
   {
-    group: 'Front-end development',
+    group: 'Front-End Development',
     note: 'Production web apps and responsive sites.',
     key: ['Angular', 'TypeScript', 'Tailwind CSS'],
     more: ['HTML5', 'CSS3', 'JavaScript', 'AngularJS', 'Bootstrap'],
   },
   {
-    group: 'AI-assisted design & development',
+    group: 'AI-Assisted Design & Development',
     note: 'Faster prototypes and front-end builds with AI.',
     key: ['Claude AI'],
     more: ['AI-assisted UX design', 'Cursor'],
@@ -1144,7 +1156,7 @@ export const toolkit: SkillGroup[] = [
     more: [],
   },
   {
-    group: 'CMS & enterprise platforms',
+    group: 'CMS & Enterprise Platforms',
     note: 'Public sites, blogs and company intranets.',
     key: [],
     more: [
@@ -1158,13 +1170,13 @@ export const toolkit: SkillGroup[] = [
     ],
   },
   {
-    group: 'Development tools',
+    group: 'Development Tools',
     note: 'Version control, debugging and packages.',
     key: ['Git'],
     more: ['Chrome DevTools', 'npm'],
   },
   {
-    group: 'Additional technologies',
+    group: 'Additional Technologies',
     note: 'Libraries, languages and data from earlier projects.',
     key: [],
     more: ['jQuery', 'Dojo', 'PHP', 'Java', 'XML', 'MySQL'],

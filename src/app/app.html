@@ -1,12 +1,30 @@
 <a class="skip-link" [routerLink]="[]" fragment="main">Skip to content</a>
 
 <header class="site-header">
-  <nav class="container nav" aria-label="Primary">
+  <nav class="container nav" aria-label="Primary" (keydown.escape)="onEscape()">
+    <!-- Small screens: the page links fold into this menu button. -->
+    <button
+      #navToggle
+      type="button"
+      class="nav-toggle"
+      [attr.aria-expanded]="mobileOpen()"
+      aria-controls="primary-links"
+      [attr.aria-label]="mobileOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMobile()"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        @if (mobileOpen()) {
+          <path d="M6 6l12 12M18 6 6 18" />
+        } @else {
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        }
+      </svg>
+    </button>
     <a class="brand" routerLink="/">
       <span class="brand-name">{{ name }}</span>
       <span class="brand-role">{{ role }}</span>
     </a>
-    <div class="nav-links">
+    <div id="primary-links" class="nav-links" [class.is-open]="mobileOpen()">
       <a
         routerLink="/"
         routerLinkActive="is-active"
@@ -17,7 +35,7 @@
       <a routerLink="/experience" routerLinkActive="is-active" ariaCurrentWhenActive="page"
         >Experience</a
       >
-      <div class="nav-menu" (keydown.escape)="closeMenu(true)">
+      <div class="nav-menu">
         <button
           #casesButton
           type="button"
@@ -50,7 +68,7 @@
           </ul>
         }
       </div>
-      <div class="nav-menu" (keydown.escape)="closeMenu(true)">
+      <div class="nav-menu">
         <button
           #sitesButton
           type="button"
@@ -59,7 +77,7 @@
           aria-controls="site-menu"
           (click)="toggleMenu('sites')"
         >
-          Public Sites
+          Consumer Websites
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         @if (openMenu() === 'sites') {
@@ -80,7 +98,7 @@
           </ul>
         }
       </div>
-      <div class="nav-menu" (keydown.escape)="closeMenu(true)">
+      <div class="nav-menu">
         <button
           #demosButton
           type="button"
@@ -89,7 +107,7 @@
           aria-controls="demo-menu"
           (click)="toggleMenu('demos')"
         >
-          Internal Apps (Demo)
+          Internal Apps
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
         </button>
         @if (openMenu() === 'demos') {

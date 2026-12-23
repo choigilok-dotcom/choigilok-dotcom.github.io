@@ -41,16 +41,6 @@ export class Home {
   protected readonly education = education;
   protected readonly scholarships = scholarships;
 
-  /** Hero screenshot callouts: position on the image (%) and what each marks. */
-  protected readonly pins = [
-    {
-      x: 2.5,
-      y: 36,
-      text: 'Every document type is a checkbox with a count, replacing a collapsible tree.',
-    },
-    { x: 29, y: 19, text: 'Tabs split work by review state, so “To Review” comes first.' },
-    { x: 86.5, y: 18.4, text: 'A Columns menu lets people hide what they don’t need.' },
-  ];
 
   /* ---------- Screenshot lightbox (same markup and styles as the case study pages) ---------- */
 
