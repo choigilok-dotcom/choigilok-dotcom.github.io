@@ -325,8 +325,9 @@
       max-width: 22ch;
     }
 
-    /* A heading with a set line break already controls its own lines. */
-    h2:has(br) {
+    /* A heading with a set line break, or one meant to stay on one line, controls its own lines. */
+    h2:has(br),
+    h2.one-line {
       max-width: none;
     }
 
@@ -899,7 +900,11 @@
 
   /* ---------- Education ---------- */
 
+  /* Degrees on the left, scholarships on the right. */
   .edu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3.5rem;
     /* Last section on the page: a little room at the bottom. */
     padding-bottom: 2rem;
 
@@ -928,7 +933,7 @@
     }
 
     .edu-sub {
-      margin: 2.5rem 0 1.25rem;
+      margin: 0 0 1.25rem;
       font-family: var(--font-mono);
       font-size: 0.8rem;
       font-weight: 500;
@@ -969,6 +974,12 @@
     .h-split {
       grid-template-columns: minmax(0, 1fr);
       gap: 2.25rem;
+    }
+
+    /* Narrower screens: scholarships below the degrees. */
+    .edu {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
     }
 
     .feature-top {

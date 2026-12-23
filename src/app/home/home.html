@@ -388,10 +388,11 @@
   <section id="education" class="h-section" aria-labelledby="edu-title">
     <div class="h-head">
       <p class="label"><b>5.</b>Education</p>
+      <h2 id="edu-title" class="one-line">Trained in Research and Usability</h2>
     </div>
-    <div class="h-split edu">
-      <h2 id="edu-title">Trained in Research and Usability</h2>
+    <div class="edu">
       <div>
+        <h3 class="edu-sub">Degrees</h3>
         <ol>
           @for (d of education; track d.degree) {
             <li>
@@ -406,6 +407,8 @@
             </li>
           }
         </ol>
+      </div>
+      <div>
         <h3 class="edu-sub">Scholarships</h3>
         <ol>
           @for (s of scholarships; track s.name) {
