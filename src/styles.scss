@@ -476,10 +476,14 @@ h2 {
 /* ---------- Case studies ---------- */
 
 .case {
-  padding: 40px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
+}
+
+/* Each part of a case study sits in its own white card. */
+.case-card {
+  padding: 40px;
 }
 
 .case-head {
@@ -500,23 +504,45 @@ h2 {
   gap: 32px;
 }
 
-/* Problem, approach and result, and the key decisions: one row each, label on the left and text
-   on the right; on phones the label sits above the text. */
+/* Top summary on wide screens, when "What I did" is longer than the problem and the result
+   together: the problem with the result under it on the left, what I did on the right. Otherwise
+   the summary keeps its three columns. */
+.case-summary.case-overview {
+  @media (min-width: 961px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    gap: 32px 48px;
+
+    > :nth-child(2) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+}
+
+/* Problem, approach and result, the key decisions and the screen notes: three columns on
+   wide screens; on tablets one row each, label on the left and text on the right; on phones the
+   label sits above the text. */
 .case-summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
 
-  .case-col {
-    display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
-    gap: 8px 32px;
-    align-items: baseline;
-  }
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
 
-  /* Pull the shaded box out by its padding so its text lines up with the rows above. */
-  .case-result {
-    margin: 0 -20px;
+    .case-col {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 8px 32px;
+      align-items: baseline;
+    }
+
+    /* Pull the shaded box out by its padding so its text lines up with the rows above. */
+    .case-result {
+      margin: 0 -20px;
+    }
   }
 
   @media (max-width: 640px) {
@@ -542,14 +568,6 @@ h2 {
     color: var(--ink);
     font-weight: 500;
   }
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  border-top: 1px solid var(--line);
-  padding-top: 24px;
 }
 
 .case-status {
@@ -1117,54 +1135,11 @@ h2 {
   gap: 12px;
 }
 
-.cs-pager {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: 16px;
-  /* Last thing on the page, so it keeps space at the bottom. */
-  margin-bottom: 80px;
-}
-
-.cs-pager-link {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 20px 24px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  color: var(--ink);
-  text-decoration: none;
-
-  &:hover {
-    color: var(--ink);
-    border-color: var(--line-2);
-    background: var(--soft);
-  }
-}
-
-.cs-pager-next {
-  grid-column: -2;
-  text-align: right;
-}
-
-.cs-pager-dir {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.cs-pager-title {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
 .cs-list {
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding-bottom: 32px;
+  padding-bottom: 80px;
 }
 
 
@@ -1174,8 +1149,21 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  border-top: 1px solid var(--line);
-  padding-top: 28px;
+}
+
+/* Screens and audit issues: the heading sits on the page and each item is its own card. */
+.case-part-list {
+  margin-top: 16px;
+
+  .audit {
+    gap: 24px;
+  }
+
+  .audit-item {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+  }
 }
 
 .case-part-title {
@@ -1692,12 +1680,23 @@ h2 {
 /* Two screenshots per row from tablet width up, one per row on phones. */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   align-items: start;
 
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   @media (max-width: 640px) {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Exactly four screenshots: two by two, so none sits alone on a row. */
+.gallery-grid:has(> :nth-child(4):last-child) {
+  @media (min-width: 641px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1812,14 +1811,6 @@ h2 {
   font-size: 14px;
   min-width: 48px;
   text-align: center;
-}
-
-.chip {
-  font-size: 13px;
-  color: var(--ink-2);
-  border: 1px solid #e0e2ea;
-  padding: 5px 12px;
-  border-radius: 999px;
 }
 
 /* ---------- Experience ---------- */
@@ -1996,12 +1987,10 @@ h2 {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
-  .cs-pager-next {
-    grid-column: auto;
-  }
-  .case,
+  .case-card,
   .job,
-  .card-pad {
+  .card-pad,
+  .case-part-list .audit-item {
     padding: 24px;
   }
   .audit-item,

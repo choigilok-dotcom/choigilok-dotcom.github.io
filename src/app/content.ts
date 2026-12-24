@@ -418,7 +418,7 @@ export const caseStudies: CaseStudy[] = [
       heading: 'The App and the People Who Use It',
       paragraphs: [
         'Document Management System stores the documents attached to records in the company’s ERP system, across more than 300 document types. People open it from a link in the ERP, find the documents for one record, review them, and accept or reject each one. Administrators decide which roles can see which document types.',
-        'Access is role-based. Some people can see every document type, others only the types assigned to them, and a small group manages the settings. The original interface was built on a commercial grid component as a collapsible tree: documents grouped by type, each group expanded by hand.',
+        'Access is role-based. Some people can see every document type, others only the types assigned to them, and a small group manages the settings. The original interface was built on DevExtreme’s paid grid as a collapsible tree: documents grouped by type, each group expanded by hand.',
       ],
       stagesIntro: 'I worked in four stages, each shippable on its own:',
       stages: [
@@ -428,9 +428,9 @@ export const caseStudies: CaseStudy[] = [
           text: 'Filter sidebar and flat Documents table in place of the tree, plus new navigation and page frame, built in the existing server-rendered pages.',
         },
         {
-          title: 'Remove the Paid Grid',
+          title: 'Remove DevExtreme',
           date: 'Oct 15',
-          text: 'Replaced the commercial component library with my own table, so no license key or vendor CDN.',
+          text: 'Replaced the paid DevExtreme collapsible table with my own table, so no license key or vendor CDN.',
         },
         {
           title: 'Move to Angular',
@@ -452,9 +452,9 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'Document Management System stores the documents attached to ERP records across more than 300 document types. People open it from a link in the ERP, find the documents for one record, review them, and accept or reject each one. The original grouped documents in a collapsible tree, one group per type, so finding anything meant expanding a group, scanning it, collapsing it and moving to the next. Status icons had no labels, editing created duplicate records, and failed uploads looked successful.',
     approach:
-      'A filter sidebar replaced the collapsible tree. People choose a field to filter by (document type, status, customer account, sale order, invoice, vendor, purchase order, product or VIN), and every value is a checkbox with its document count, so they can check one value or any number together and see them in one table. Above the table, tabs for To Review, Rejected, Accepted and All are always on screen with their counts, so people always see each document’s review state and know their next step. Editing moved from a dropdown menu, where status actions sat beside two options that each opened their own pop-up (one for the document type, one for properties), into a single side panel. I worked in four stages, each shippable on its own: the redesign on the existing pages, replacing the paid grid with my own table, rebuilding every page in Angular (strict TypeScript, signals) behind the same URLs, and a small design system. Before the rebuild I audited every behaviour of the old pages, so each one was kept or fixed on purpose.',
+      'A filter sidebar replaced the collapsible tree. People choose a field to filter by (document type, status, customer account, sale order, invoice, vendor, purchase order, product or VIN), and every value is a checkbox with its document count, so they can check one value or any number together and see them in one table. Above the table, tabs for To Review, Rejected, Accepted and All are always on screen with their counts, so people always see each document’s review state and know their next step. Editing moved from a dropdown menu, where status actions sat beside two options that each opened their own pop-up (one for the document type, one for properties), into a single side panel. I worked in four stages, each shippable on its own: the redesign on the existing pages, replacing the paid DevExtreme grid with my own table, rebuilding every page in Angular (strict TypeScript, signals) behind the same URLs, and a small design system. Before the rebuild I audited every behaviour of the old pages, so each one was kept or fixed on purpose.',
     result:
-      'Finding documents across several types went from an open-scan-close loop repeated for every type to two steps: check the types you need, read one table. Editing no longer creates duplicate records, all 11 Documents URLs still work so ERP links are untouched, and no paid UI libraries remain. 1,056 automated tests cover the new code at 100% line, branch and function coverage.',
+      'Finding documents across several types went from an open-scan-close loop repeated for every type to two steps: check the types you need, read one table. Editing no longer creates duplicate records, all 11 Documents URLs still work so ERP links are untouched, and the paid DevExtreme library is gone. 1,056 automated tests cover the new code at 100% line, branch and function coverage.',
     chips: [
       'UX research',
       'Interaction design',

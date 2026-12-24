@@ -197,26 +197,31 @@
   }
 
   <div class="container cs-list">
-    <article class="card case">
-      <div class="case-summary">
-        <div class="case-col">
-          <span class="kicker">The problem</span>
-          <p>{{ cs.problem }}</p>
-        </div>
-        <div class="case-col">
-          <span class="kicker">What I did</span>
-          <p>{{ cs.approach }}</p>
-        </div>
-        @if (cs.result) {
-          <div class="case-col case-result">
-            <span class="kicker kicker-success">The result</span>
-            <p>{{ cs.result }}</p>
+    <article class="case">
+      <div class="card case-card">
+        <div
+          class="case-summary"
+          [class.case-overview]="cs.approach.length > cs.problem.length + (cs.result?.length ?? 0)"
+        >
+          <div class="case-col">
+            <span class="kicker">The problem</span>
+            <p>{{ cs.problem }}</p>
           </div>
-        }
+          <div class="case-col">
+            <span class="kicker">What I did</span>
+            <p>{{ cs.approach }}</p>
+          </div>
+          @if (cs.result) {
+            <div class="case-col case-result">
+              <span class="kicker kicker-success">The result</span>
+              <p>{{ cs.result }}</p>
+            </div>
+          }
+        </div>
       </div>
 
       @if (cs.gallery; as gallery) {
-        <section class="case-part">
+        <section class="case-part card case-card">
           <h3 class="case-part-title">Inside the System</h3>
           @for (group of gallery; track group.title) {
             <div class="gallery-group">
@@ -260,7 +265,7 @@
       }
 
       @if (cs.screens; as screens) {
-        <section class="case-part">
+        <section class="case-part case-part-list">
           <h3 class="case-part-title">Each Screen: The Original and My Redesign</h3>
           <ol class="audit">
             @for (pair of screens; track pair.title; let i = $index) {
@@ -549,7 +554,7 @@
       }
 
       @if (cs.progression; as progression) {
-        <section class="case-part">
+        <section class="case-part card case-card">
           <h3 class="case-part-title">The Original vs. Each Prototype</h3>
           <div class="proto-tabs" role="tablist" aria-label="Prototypes">
             @for (p of progression; track p.src; let i = $index) {
@@ -641,7 +646,7 @@
       }
 
       @if (cs.audit; as audit) {
-        <section class="case-part">
+        <section class="case-part case-part-list">
           <h3 class="case-part-title">
             The Audit: {{ audit.length }} Issues and How the Prototypes Fix Them
           </h3>
@@ -691,7 +696,7 @@
       }
 
       @if (cs.decisions; as decisions) {
-        <section class="case-part">
+        <section class="case-part card case-card">
           <h3 class="case-part-title">Key Decisions</h3>
           <div class="case-summary">
             @for (d of decisions; track d.title) {
@@ -705,35 +710,14 @@
       }
 
       @if (cs.next) {
-        <section class="case-part">
+        <section class="case-part card case-card">
           <h3 class="case-part-title">What I’d Do Next</h3>
           <p class="case-next">{{ cs.next }}</p>
         </section>
       }
 
-      @if (cs.chips?.length && !chipsInGallery()) {
-        <div class="chips">
-          @for (chip of cs.chips; track chip) {
-            <span class="chip">{{ chip }}</span>
-          }
-        </div>
-      }
     </article>
 
-    <nav class="cs-pager" aria-label="More case studies">
-      @if (prev(); as p) {
-        <a class="cs-pager-link" [routerLink]="['/case-studies', p.id]">
-          <span class="cs-pager-dir">← Previous · {{ p.number }}</span>
-          <span class="cs-pager-title">{{ p.title }}</span>
-        </a>
-      }
-      @if (next(); as n) {
-        <a class="cs-pager-link cs-pager-next" [routerLink]="['/case-studies', n.id]">
-          <span class="cs-pager-dir">Next · {{ n.number }} →</span>
-          <span class="cs-pager-title">{{ n.title }}</span>
-        </a>
-      }
-    </nav>
   </div>
 }
 
