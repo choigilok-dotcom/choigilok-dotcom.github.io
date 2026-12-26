@@ -324,6 +324,41 @@ a.pill.pill-orange {
   }
 }
 
+/* Email, LinkedIn and Résumé: gray at rest with white text and white icon circles. On hover
+   they match the other buttons: deep orange sweeps in and the icons turn deep orange. */
+a.pill.pill-gray {
+  background: #6f757c; /* white text on it is 4.65:1, passing WCAG AA (4.5:1) */
+  color: #fff;
+
+  /* White icon circle with a gray icon; on hover the icon turns deep orange. */
+  .pill-icon {
+    background: #fff;
+    color: #6f757c;
+  }
+
+  .pill-arrow {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #fff;
+
+    .pill-icon {
+      color: var(--accent-hover);
+    }
+
+    .pill-arrow {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+  }
+}
+
 /* Case study Live Demo: deep orange at rest, with a white icon circle. On hover the light orange
    of the other orange pills sweeps in: deep orange text and an orange icon circle. */
 a.pill.pill-orange.cs-demo {
