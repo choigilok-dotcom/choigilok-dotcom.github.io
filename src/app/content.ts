@@ -186,7 +186,7 @@ export interface CaseContext {
   heading: string;
   paragraphs: string[];
   /** Steps of the optional flow diagram, top to bottom. */
-  flow?: { icon: 'record' | 'tree' | 'review'; title: string; sub?: string; outcomes?: boolean }[];
+  flow?: { icon: 'record' | 'tree' | 'review' | 'warehouse' | 'list' | 'ship'; title: string; sub?: string; outcomes?: boolean }[];
   roles?: { label: string; chips: string[] };
   /** Lead-in line shown above the stage cards. */
   stagesIntro?: string;
@@ -1067,9 +1067,9 @@ const allCaseStudies: CaseStudy[] = [
         'A booking is space on one sailing from that port: a vessel, a voyage, a destination, a cut-off date and a sail date. Before the cut-off, Transportation staff fill each booking with vehicles that have arrived for that destination. When plans change, for example a vessel fills up or a sailing moves, they shift vehicles to another booking. Only Transportation admins see the buttons that change a booking, and only while it’s current: once the ship sails, the page allows only a sail-date correction and an export, and past sailings are read-only.',
       ],
       flow: [
-        { icon: 'record', title: 'Processing Center', sub: 'Inventory by stage, reports and FO# search' },
-        { icon: 'tree', title: 'Booking List', sub: 'Current, In Transit and Past sailings' },
-        { icon: 'review', title: 'Booking Detail', sub: 'Book, unbook and transfer vehicles' },
+        { icon: 'warehouse', title: 'Processing Center', sub: 'Inventory by stage, reports and FO# search' },
+        { icon: 'list', title: 'Booking List', sub: 'Current, In Transit and Past sailings' },
+        { icon: 'ship', title: 'Booking Detail', sub: 'Book, unbook and transfer vehicles' },
       ],
       roles: {
         label: 'Who can change a booking',
