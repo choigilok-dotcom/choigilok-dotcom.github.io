@@ -557,7 +557,7 @@
 
   .cases {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.25rem;
     margin-top: 1.25rem;
   }

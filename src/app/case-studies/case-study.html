@@ -64,7 +64,8 @@
     } @else if (!cs.heading) {
       <span class="case-meta">{{ cs.meta }}</span>
     }
-    @if (cs.context; as ctx) {
+    @if (cs.context?.stages?.length) {
+      @let ctx = cs.context!;
       <div class="cs-stages">
         <p class="cs-stages-intro">{{ ctx.stagesIntro }}</p>
         <ol class="stages">
@@ -90,7 +91,8 @@
           />
         </span>
         <span class="pair-extra-caption"
-          ><span class="proto-side-label proto-side-new">Redesign</span> {{ hero.caption }}</span
+          ><span class="proto-side-label proto-side-new">{{ cs.heroLabel ?? 'Redesign' }}</span>
+          {{ hero.caption }}</span
         >
       </button>
     }
@@ -274,6 +276,77 @@
               </div>
             </div>
           }
+        </section>
+      }
+
+      @if (cs.walkthrough; as walkthrough) {
+        <section class="case-part case-part-list">
+          <h3 class="case-part-title">How It Works</h3>
+          <ol class="audit">
+            @for (item of walkthrough; track item.title; let i = $index) {
+              <li class="audit-item" [id]="'feature-' + (i + 1)">
+                <h4 class="audit-title">
+                  <span class="audit-num">{{ i + 1 }}</span>
+                  {{ item.title }}
+                </h4>
+                <p class="pair-caption">{{ item.what }}</p>
+                <div class="walk" [class.walk-single]="item.shots.length === 1">
+                  <ol
+                    class="walk-shots"
+                    [style.--walk-cols]="item.shots.length"
+                    [attr.aria-label]="item.title + ' screenshots'"
+                  >
+                    @for (shot of item.shots; track shot.src) {
+                      <li class="walk-step">
+                        <button
+                          type="button"
+                          class="shot"
+                          (click)="openShot(walkthroughShots(walkthrough), shot)"
+                        >
+                          <span class="shot-frame">
+                            <img
+                              [src]="shot.src"
+                              [alt]="shot.label + ': ' + shot.caption"
+                              [width]="shot.width"
+                              [height]="shot.height"
+                              loading="lazy"
+                            />
+                          </span>
+                          <span class="pair-extra-caption"
+                            ><span class="proto-side-label proto-side-new">{{ shot.label }}</span>
+                            {{ shot.caption }}</span
+                          >
+                        </button>
+                      </li>
+                    }
+                  </ol>
+                  <div class="walk-text">
+                    <div class="walk-col">
+                      <span class="kicker kicker-accent">How it works</span>
+                      <ol>
+                        @for (step of item.steps; track $index) {
+                          <li>{{ step }}</li>
+                        }
+                      </ol>
+                    </div>
+                    <div class="walk-col">
+                      <span class="kicker">{{
+                        item.reasons ? 'Why it’s the best choice' : 'Why it works this way'
+                      }}</span>
+                      <p>{{ item.why }}</p>
+                      @if (item.reasons; as reasons) {
+                        <ul class="walk-reasons">
+                          @for (reason of reasons; track $index) {
+                            <li>{{ reason }}</li>
+                          }
+                        </ul>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </li>
+            }
+          </ol>
         </section>
       }
 

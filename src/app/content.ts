@@ -132,7 +132,10 @@ export interface AuditItem {
 export interface CaseStudy {
   /** Anchor id on the case studies page. */
   id: string;
+  /** Sets the order on the site, e.g. '02'. */
   number: string;
+  /** Kept in the file but left off the site: no page, no menu entry. */
+  hidden?: boolean;
   title: string;
   meta: string;
   /** One line for the home page preview card. */
@@ -151,6 +154,8 @@ export interface CaseStudy {
   facts?: { label: string; value: string }[];
   /** Large screenshot at the end of the page header. */
   heroShot?: Shot;
+  /** Tag before the hero caption; defaults to "Redesign". */
+  heroLabel?: string;
   /** Context section: who uses the app, a flow diagram and the stages of the work. */
   context?: CaseContext;
   problem: string;
@@ -169,6 +174,8 @@ export interface CaseStudy {
   gallery?: GalleryGroup[];
   /** Screen-by-screen redesign: original on the left, new design on the right. */
   screens?: ScreenPair[];
+  /** Feature-by-feature tour of how the screens work, for case studies that aren't redesigns. */
+  walkthrough?: WalkthroughStep[];
   /** Key decisions and why, shown after the gallery. */
   decisions?: Principle[];
   /** What I'd do next, shown last. */
@@ -182,8 +189,9 @@ export interface CaseContext {
   flow?: { icon: 'record' | 'tree' | 'review'; title: string; sub?: string; outcomes?: boolean }[];
   roles?: { label: string; chips: string[] };
   /** Lead-in line shown above the stage cards. */
-  stagesIntro: string;
-  stages: { title: string; date: string; text: string }[];
+  stagesIntro?: string;
+  /** Stage cards in the page header; leave out to show none. */
+  stages?: { title: string; date: string; text: string }[];
 }
 
 export interface ScreenPair {
@@ -205,6 +213,21 @@ export interface ScreenPair {
   extras?: Shot[];
   /** Show the original and `extras` side by side, then the redesign full width below. */
   stackRedesign?: boolean;
+}
+
+/** One feature in a walkthrough: screenshots, then what it does, how to use it and why it works that way. */
+export interface WalkthroughStep {
+  title: string;
+  /** Screenshots in the order the steps reach them; the first sits beside the steps. */
+  shots: Shot[];
+  /** What the feature is for, in a sentence or two. */
+  what: string;
+  /** How to use it, as a numbered list. */
+  steps: string[];
+  /** Why it works this way, shown under the last screenshot. */
+  why: string;
+  /** Reasons it's the best choice, listed under `why`, which then introduces them. */
+  reasons?: string[];
 }
 
 export interface GalleryGroup {
@@ -396,7 +419,17 @@ const dtPair = (
   stackRedesign,
 });
 
-export const caseStudies: CaseStudy[] = [
+const vm = 'images/vehicle-management/';
+/** All Vehicle Management screenshots are 2160 × 1350, shown with sample data. */
+const vmShot = (file: string, label: string, caption: string): Shot => ({
+  src: `${vm}${file}.webp`,
+  label,
+  caption,
+  width: 2160,
+  height: 1350,
+});
+
+const allCaseStudies: CaseStudy[] = [
   {
     id: 'doctree',
     number: '01',
@@ -661,7 +694,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'mas-inventory',
-    number: '02',
+    number: '04',
+    hidden: true,
     title: 'MAS Inventory — Redesigning the Sales Team’s Vehicle Search',
     heading: 'Redesigning the Sales Team’s Vehicle Search',
     meta: 'UX audit · Prototyping · Design system',
@@ -1007,7 +1041,217 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    id: 'vehicle-management',
+    number: '02',
+    title: 'Vehicle Management — From the Processing Center to the Ship',
+    name: 'Vehicle Management · Transportation',
+    heading: 'From the Processing Center to the Ship:\nDrag One, Transfer Many',
+    meta: 'Transportation · Interaction design · Angular',
+    summary:
+      'The Transportation section of an internal vehicle logistics app, whose design and front end I built on my own in 2018: processing-center inventory at a glance, and a booking page where staff drag single vehicles onto a ship or transfer a batch to another sailing.',
+    lede: 'Vehicle Management tracks every vehicle from factory order to overseas delivery. In 2018 I designed its Transportation section and built the whole front end on my own, with 2–3 back-end developers building the services behind it. Staff start at a processing center, where eight counters show every vehicle by stage, from arrived to in country. From there they open a booking and fill the ship. The Booking Detail page stays read-only until someone picks one of two modes: ‘Enable Movements’, to drag single vehicles on and off the booking, or ‘Enable Transfer’, to move a checked batch to another ship in one step. Each vehicle’s details and shipping dates are one click away.',
+    facts: [
+      { label: 'My role', value: 'UX design and front-end development' },
+      {
+        label: 'Team',
+        value: 'Me on design and front end, with 2–3 back-end developers, working with the Transportation team',
+      },
+      { label: 'Timeline', value: '2018' },
+      { label: 'Stack', value: 'Angular, TypeScript, Bootstrap' },
+    ],
+    context: {
+      heading: 'From the Processing Center to the Ship',
+      paragraphs: [
+        'Vehicles ordered for overseas customers go to a stateside processing center, wait there for a ship, sail, and arrive in the destination country. Each processing center is a port with its own inventory: vehicles on their way in, vehicles that have arrived, some damaged or on hold, some ready to book, some already at the pier.',
+        'A booking is space on one sailing from that port: a vessel, a voyage, a destination, a cut-off date and a sail date. Before the cut-off, Transportation staff fill each booking with vehicles that have arrived for that destination. When plans change, for example a vessel fills up or a sailing moves, they shift vehicles to another booking. Only Transportation admins see the buttons that change a booking, and only while it’s current: once the ship sails, the page allows only a sail-date correction and an export, and past sailings are read-only.',
+      ],
+      flow: [
+        { icon: 'record', title: 'Processing Center', sub: 'Inventory by stage, reports and FO# search' },
+        { icon: 'tree', title: 'Booking List', sub: 'Current, In Transit and Past sailings' },
+        { icon: 'review', title: 'Booking Detail', sub: 'Book, unbook and transfer vehicles' },
+      ],
+      roles: {
+        label: 'Who can change a booking',
+        chips: ['Transportation admins: edit', 'Everyone else: view'],
+      },
+    },
+    problem:
+      'Staff at each processing center need to know what’s on the lot and what can ship, then put the right vehicles on the right sailing. Booking itself is two very different jobs. Day to day, staff book vehicles one at a time as they arrive. When a sailing changes, they move several vehicles to another ship at once. Every change hits a live shipping record, and most visits are just to check, so the pages had to make both jobs quick without making it easy to book or unbook a vehicle by accident.',
+    approach:
+      'I built the section as one path, from a processing center’s inventory to a booking, and made the booking page read-only by default with each job behind its own mode, so making a change is always a deliberate choice. The two modes are the heart of the design. ‘Enable Movements’ lets staff drag a vehicle from one list to the other, so they see each change as they make it. ‘Complete Transfer’ turns a batch move into three visible choices: these vehicles, that ship, confirm.',
+    approachList: {
+      intro: 'How the pieces fit together:',
+      items: [
+        'Each processing center opens on eight counters, one per stage. Click one to list those vehicles; from Available For Booking, one button opens the center’s bookings.',
+        'On a booking, ‘Enable Movements’ opens the available vehicles beside the booked ones. Drag a row across to book it or back to unbook it; each drop saves on its own.',
+        '‘Enable Transfer’ swaps that list for the other current bookings at the port. Check the vehicles to move, pick one booking, then press ‘Complete Transfer’.',
+        'Only one mode can be on at a time, and any FO# or VIN opens the vehicle’s details in a pop-up without leaving the page.',
+      ],
+    },
+    result:
+      'Staff see a processing center’s whole inventory as eight numbers and reach any group of vehicles in one click. Booking or unbooking a vehicle takes one drag that staff can watch happen, with no separate Save, and moving a batch to another ship takes three steps on one page: check the vehicles, pick the booking, press ‘Complete Transfer’. The section has been in use since 2018.',
+    chips: ['Interaction design', 'Angular', 'TypeScript', 'Bootstrap', 'Drag and drop'],
+    walkthrough: [
+      {
+        title: 'Processing Center to Booking · Find What’s Ready, Then Pick a Ship',
+        shots: [
+          vmShot(
+            'processing-centers',
+            'Step 1 · Processing Centers',
+            'Pick the center the vehicles leave from. Each one also has its In-Transit and Booking reports one click away.',
+          ),
+          vmShot(
+            'center-available',
+            'Step 2 · Available For Booking',
+            'Eight counters, one per stage, with Available For Booking selected. The list shows the vehicles ready to ship, and ‘Booking Vehicles’ sits above it.',
+          ),
+          vmShot(
+            'booking-list',
+            'Step 3 · Booking List',
+            'The center’s current sailings, each with its cut-off, sail date and vehicle count. Click a Booking # to open it.',
+          ),
+        ],
+        what: 'How staff get from “what’s on the lot” to the ship they’re filling, in four clicks.',
+        steps: [
+          'Start at Processing Centers and click the center the vehicles leave from.',
+          'The center opens on eight counters showing its vehicles by stage: Arrived, Damaged / Hold, Available For Booking, Booked, In Transit To PC, At Pier, Shipped and In Country.',
+          'Click Available For Booking. The list below shows every vehicle ready to ship, with arrival date, FO#, VIN, year, make, model and destination. A stop sign marks a damaged or held vehicle; hover it for the reason.',
+          'Press ‘Booking Vehicles’. It appears only on this list, and it opens the center’s Booking List.',
+          'Under Current, each sailing shows its vessel, voyage, destination, cut-off, sail date and how many vehicles are already booked. Click a Booking # to open Booking Detail.',
+        ],
+        why: 'The first question at a processing center is what’s ready to ship. The counters answer it before anyone reads a table, and each counter is also a filter. ‘Booking Vehicles’ only appears on the Available For Booking list, so the button shows up at the moment staff are looking at vehicles they can book, and the Booking List’s cut-off dates and vehicle counts help them pick the sailing to fill.',
+      },
+      {
+        title: 'Booking Detail · Read-Only Until You Pick a Mode',
+        shots: [
+          vmShot(
+            'booking-detail',
+            'Booking Detail at rest',
+            'The booking’s sailing details at the top, its vehicles below, and two mode buttons in between.',
+          ),
+        ],
+        what: 'One page for one sailing: what’s booked on it and when it leaves. Until a mode is on, nothing can be dragged or checked.',
+        steps: [
+          'Booking Detail opens for the sailing you clicked in the Booking List.',
+          'The top of the page shows the booking number, vessel, voyage, departure, destination, cut-off and the estimated and actual sail dates.',
+          'Booked Vehicle(s) lists every vehicle on this sailing. Sort it by FO#, VIN, make or model.',
+          '‘Enable Movements’ and ‘Enable Transfer’ sit above the list. Pick one to start changing the booking.',
+        ],
+        why: 'Most visits are to check a booking, not change it. Because the page opens read-only, a stray click or drag can’t book or unbook a vehicle by accident, and anyone who wants to change something has to choose which kind of change first.',
+      },
+      {
+        title: 'Enable Movements · Drag Vehicles On and Off the Booking',
+        shots: [
+          vmShot(
+            'movements-on',
+            'Movements on',
+            'Available Vehicle(s) opens on the left. Yellow marks a held vehicle and red a damaged one.',
+          ),
+          vmShot(
+            'drag',
+            'Dragging a vehicle',
+            'A vehicle mid-drag from Available into Booked. A gap opens where it will land.',
+          ),
+        ],
+        what: 'For the everyday job: putting vehicles on a sailing one at a time as they arrive, or taking one off.',
+        steps: [
+          'Press ‘Enable Movements’. The button turns blue and changes to ‘Disable Movements’.',
+          'Available Vehicle(s) opens beside the booked list. It shows the vehicles at this processing center that are going to the same destination, earliest arrival first, with held and damaged vehicles color-coded.',
+          'Drag a row into Booked Vehicle(s) to book it, or drag a booked row back to unbook it. A note under the list says “Drag and Drop Vehicles for Instant Moves.”',
+          'Each drop saves on its own (booked or unbooked, with today as the assigned date), and both lists re-sort.',
+          'Press ‘Disable Movements’ to lock the page again.',
+        ],
+        why: 'Movements usually happen one vehicle at a time: a vehicle arrives and goes on a ship, or one comes off. That’s why I made it a drag. Drag and drop is intuitive because staff see what they’re doing while they do it, and for one vehicle at a time nothing else is as quick, as clear or as easy to undo.',
+        reasons: [
+          'It matches how staff already think about a booking: vehicles waiting on one side, vehicles on the ship on the other. Booking a vehicle is moving it from one side to the other, the same move they’d make with cards on a board, so there’s nothing to learn and no instructions to read.',
+          'They see the action as it happens. The row follows the pointer, and a gap opens in Booked Vehicle(s) where it will land, so before letting go staff know exactly which vehicle is moving and where it’s going.',
+          'The result is on screen, not in a message. When they let go, the vehicle is in the other list and both lists re-sort, so the page itself shows that the booking changed. Nobody has to read a confirmation or trust that something happened behind the scenes.',
+          'One gesture does the whole job. Picking the vehicle, choosing where it goes and saving the change are a single drag, instead of selecting a row, pressing a button and then pressing Save.',
+          'Mistakes are cheap. A vehicle dropped in the wrong list is just as visible as a correct one, and the fix is the same move in reverse, so saving on every drop is safe.',
+          'Every vehicle staff can drag is one they’re allowed to book. The Available list shows only vehicles at this processing center going to this booking’s destination, earliest arrival first, and held or damaged vehicles are colored before anyone picks them up.',
+          'Both lists sit side by side, so while they work staff can compare what’s still waiting with what’s already on the ship.',
+          'Dragging only works after ‘Enable Movements’ is pressed, so scrolling, clicking or checking a booking can’t move a vehicle by accident, and ‘Disable Movements’ locks the page again.',
+        ],
+      },
+      {
+        title: 'Complete Transfer · Move a Batch to Another Booking',
+        shots: [
+          vmShot(
+            'transfer',
+            'Transfer mode',
+            'Two vehicles checked and booking BK7003 picked, ready for ‘Complete Transfer’.',
+          ),
+        ],
+        what: 'For when a sailing changes: moving several booked vehicles to a different ship in one step.',
+        steps: [
+          'Press ‘Enable Transfer’. It changes to ‘Complete Transfer’, and movements switch off.',
+          'Current Booking List replaces the available vehicles. It lists the other bookings at this processing center that haven’t sailed yet, with vessel, destination and sail date.',
+          'Checkboxes appear on Booked Vehicle(s). Check the vehicles to move, or use the header box to check them all.',
+          'Pick the booking to move them to, then press ‘Complete Transfer’. The vehicles go to that booking in one request and drop off this list.',
+          'If no booking is picked, “Please, select booking #” appears in red and nothing is sent. If no vehicle is checked, nothing is sent either.',
+        ],
+        why: 'A transfer happens to multiple vehicles at a time: when a sailing changes, a whole group has to move to another ship. That’s why I used checkboxes instead of drag. Select many, pick one, confirm is the fastest safe way to move a batch.',
+        reasons: [
+          'Checkboxes are built for many. Dragging moves one row per gesture, so moving ten vehicles would take ten drags. With checkboxes staff tick every vehicle that has to move, or all of them with the header box, and move them together.',
+          'A drag would have nowhere to land. The ship the vehicles are going to isn’t on the page, so instead of a drop target staff pick it from a list of bookings.',
+          'The three choices come in the order people think about them: which vehicles, which ship, go. Each is a single, separate click.',
+          'The whole move is visible before it happens. Checkmarks show exactly which vehicles will move and the selected row shows exactly which ship they’re going to, so staff can review everything before anything changes.',
+          'Staff can only pick a real destination. The Current Booking List shows only the other bookings at this processing center that haven’t sailed yet, with vessel, destination and sail date, so they can confirm it’s the right ship.',
+          'The confirm step matches the risk. One drag changes one vehicle and is undone by dragging it back. A transfer changes many vehicles and sends them to another booking, which is harder to undo, so nothing is sent until ‘Complete Transfer’ is pressed.',
+          'Mistakes are caught before they’re sent. With no booking picked, “Please, select booking #” appears in red; with no vehicle checked, nothing is sent.',
+          'The button that starts the job finishes it. ‘Enable Transfer’ becomes ‘Complete Transfer’ in the same spot, so staff never hunt for the commit button.',
+          'All the vehicles go in one request, and when it’s done they drop off this booking’s list, so the page shows the move happened.',
+          'Only one mode is on at a time. Turning on Transfer switches Movements off and clears any checks, so a drag and a transfer can’t get mixed up.',
+        ],
+      },
+      {
+        title: 'Vehicle Detail · Every Vehicle One Click Away',
+        shots: [
+          vmShot(
+            'vehicle-popup',
+            'Vehicle pop-up',
+            'Opens on the Transportation tab with the vehicle’s shipping history. The car image stands in for the vendor’s stock photo.',
+          ),
+          vmShot(
+            'shipping-form',
+            'Shipping Information Update Form',
+            'The pencil on any row opens the vehicle’s shipping dates, hold and damage details.',
+          ),
+        ],
+        what: 'Whether to book or move a vehicle often depends on its details. Staff can check them, and fix its dates, without leaving the booking.',
+        steps: [
+          'Click any FO# or VIN in either list. The vehicle opens in a pop-up over the booking, so the lists and the current mode stay as they were.',
+          'The top of the pop-up shows VIN ID, VIN, FO number, customer number, requested delivery date and price.',
+          'It opens on the Transportation tab: a history from order placed through factory release, arrival at the processing center, booking, at pier and sailing. Production, Comments and Vehicle Options are one tab away.',
+          'The pencil in the Edit column opens the Shipping Information Update Form: arrival, Ziebart-tender, at-pier, sail and in-country dates, plus hold and damage details.',
+          'Dates lock as the vehicle moves on. Once the ship is in transit, only the in-country date can change, and once the vehicle has arrived, none can.',
+        ],
+        why: 'Staff check a vehicle’s details right before they book or move it. A pop-up answers those questions without losing their place, and locking dates by status stops anyone from changing a date the vehicle is already past.',
+      },
+    ],
+    decisions: [
+      {
+        title: 'Enable Movements: Drag So Staff See the Change',
+        text: 'Movements usually involve one vehicle at a time, so booking a vehicle is a drag from Available into Booked, and the action looks like what it does. Staff watch the vehicle leave one list and land in the other, with no form to fill and no message to read, and it saves as soon as it lands. Undoing a mistake is the same move in reverse.',
+      },
+      {
+        title: 'Complete Transfer: Select, Pick, Confirm',
+        text: 'A transfer happens to multiple vehicles at a time, so I used checkboxes instead of drag: staff tick every vehicle that has to move and pick the ship from a list of bookings, since it isn’t on screen to drop onto. Every choice stays visible until the end, and nothing moves until ‘Complete Transfer’ is pressed, because one click changes many vehicles at once.',
+      },
+      {
+        title: 'Modes Keep Every Change Deliberate',
+        text: 'The page is read-only until someone turns a mode on, and only one mode can be on at a time. Turning on Transfer switches Movements off and clears any checks, so a stray drag can’t book a vehicle and a half-finished change in one mode can’t carry over into the other.',
+      },
+    ],
+    next: 'In Transfer mode, checking a vehicle changes the Movements button to ‘Complete Movements’, which looks like a second way to commit, so I’d make each button show only its own mode’s state. I’d also add a keyboard alternative to dragging, such as a Book or Unbook action on each row, show a confirmation after a transfer with the vehicle count and the booking they went to, and let one drag carry several checked vehicles.',
+  },
 ];
+
+/** The case studies shown on the site, in `number` order. Hidden ones get no page or menu entry. */
+export const caseStudies: CaseStudy[] = allCaseStudies
+  .filter((cs) => !cs.hidden)
+  .sort((a, b) => a.number.localeCompare(b.number));
 
 export const experience: Job[] = [
   {
@@ -1119,7 +1363,7 @@ export const featuredCase: FeaturedCase = {
   demoUrl: dmsDemoUrl,
 };
 
-export const caseCards: CaseCard[] = [
+const allCaseCards: CaseCard[] = [
   {
     id: 'mas-inventory',
     title: 'MAS Inventory: Redesigning the Sales Team’s Vehicle Search',
@@ -1146,7 +1390,25 @@ export const caseCards: CaseCard[] = [
       height: 1186,
     },
   },
+  {
+    id: 'vehicle-management',
+    title: 'Vehicle Management: From the Processing Center to the Ship',
+    text: 'Processing-center inventory at a glance, and a booking page that stays read-only until you pick a mode: drag single vehicles onto a ship, or transfer a checked batch to another sailing.',
+    shot: {
+      src: 'images/vehicle-management/movements-on.webp',
+      label: 'Vehicle Management',
+      caption: 'Booking Detail with movements on: available vehicles beside the booked ones.',
+      alt: 'The Booking Detail page with movements on: an Available Vehicles table beside a Booked Vehicles table, under the booking’s vessel and sail dates.',
+      width: 2160,
+      height: 1350,
+    },
+  },
 ];
+
+/** Home page cards for the visible case studies, in the same order as the site. */
+export const caseCards: CaseCard[] = caseStudies.flatMap(
+  (cs) => allCaseCards.find((card) => card.id === cs.id) ?? [],
+);
 
 /** A skill group in the Toolkit grid. `key` items are highlighted and listed first. */
 export interface SkillGroup {
