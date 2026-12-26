@@ -155,6 +155,8 @@ export interface CaseStudy {
   context?: CaseContext;
   problem: string;
   approach: string;
+  /** Optional list under "What I did": an intro line, the bullets, then a closing line. */
+  approachList?: { intro: string; items: string[]; outro?: string };
   result?: string;
   status?: string;
   chips?: string[];
@@ -452,7 +454,18 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'Document Management System stores the documents attached to ERP records across more than 300 document types. People open it from a link in the ERP, find the documents for one record, review them, and accept or reject each one. The original grouped documents in a collapsible tree, one group per type, so finding anything meant expanding a group, scanning it, collapsing it and moving to the next. Status icons had no labels, editing created duplicate records, and failed uploads looked successful.',
     approach:
-      'A filter sidebar replaced the collapsible tree. People choose a field to filter by (document type, status, customer account, sale order, invoice, vendor, purchase order, product or VIN), and every value is a checkbox with its document count, so they can check one value or any number together and see them in one table. Above the table, tabs for To Review, Rejected, Accepted and All are always on screen with their counts, so people always see each document’s review state and know their next step. Editing moved from a dropdown menu, where status actions sat beside two options that each opened their own pop-up (one for the document type, one for properties), into a single side panel. I worked in four stages, each shippable on its own: the redesign on the existing pages, replacing the paid DevExtreme grid with my own table, rebuilding every page in Angular (strict TypeScript, signals) behind the same URLs, and a small design system. Before the rebuild I audited every behaviour of the old pages, so each one was kept or fixed on purpose.',
+      'A filter sidebar replaced the collapsible tree. People choose a field to filter by (document type, status, customer account, sale order, invoice, vendor, purchase order, product or VIN), and every value is a checkbox with its document count, so they can check one value or any number together and see them in one table. Above the table, tabs for To Review, Rejected, Accepted and All are always on screen with their counts, so people always see each document’s review state and know their next step. Editing a document used to mean a menu and two separate pop-ups: one to change its type and the other to add its properties. Now one side panel holds all of it, with the type, the status and the properties together.',
+    approachList: {
+      intro: 'I worked in four stages, each shippable on its own:',
+      items: [
+        'The redesign, built on the existing pages.',
+        'Replacing the paid DevExtreme grid with my own table.',
+        'Rebuilding every page in Angular (strict TypeScript, signals) behind the same URLs.',
+        'A small design system.',
+      ],
+      outro:
+        'Before the rebuild I audited every behaviour of the old pages, so each one was kept or fixed on purpose.',
+    },
     result:
       'Finding documents across several types went from an open-scan-close loop repeated for every type to two steps: check the types you need, read one table. Editing no longer creates duplicate records, all 11 Documents URLs still work so ERP links are untouched, and the paid DevExtreme library is gone. 1,056 automated tests cover the new code at 100% line, branch and function coverage.',
     chips: [
@@ -519,10 +532,10 @@ export const caseStudies: CaseStudy[] = [
         ),
         notes: {
           issue:
-            'Status was shown by unlabelled icons, including two different ✕ marks. Nothing separated documents still waiting for review from finished ones. Columns ran off the right edge, there was no way to hide any of them, and raw keys such as customer_account_id appeared in a corner table.',
+            'Each document’s status was just an icon with no label, and two of the icons were different ✕ marks, so people had to guess what each one meant. Documents still waiting for review were mixed in with finished ones, with no way to see only the ones left to do. The table was wider than the screen and every column always showed. The info box in the top corner used database names such as customer_account_id instead of plain labels.',
           changed:
-            'Tabs split documents by review state with counts: To Review 43, Rejected 8, Accepted 6, All 57. They sit above the table on every Documents page and keep their counts up to date as people filter. A legend names each status icon, and the page header uses readable labels. The first columns stay in place when the table scrolls sideways, empty cells show a dash, and a Columns menu (“11 of 11”) hides any column except Document.',
-          why: 'A document’s review state decides what happens to it next, so it is always in view: To Review waits for a decision, Rejected needs follow-up, and Accepted is done. Reviewers start from what still needs them, every status has a name, and people decide how much table they need.',
+            'Tabs above the table sort documents by where they are in review, each with a count: To Review 43, Rejected 8, Accepted 6, All 57. The counts update as people filter. A legend gives every status icon a name, and the info box uses plain labels. When the table scrolls sideways, the first columns stay in place. Empty cells show a dash, and a Columns menu lets people hide any column except Document.',
+          why: 'Where a document is in review tells people what to do next: To Review needs a decision, Rejected needs follow-up, and Accepted is done. With the tabs, reviewers start with the work still waiting for them, every status has a name, and people choose which columns they need.',
         },
       },
       dtPair(
@@ -530,12 +543,12 @@ export const caseStudies: CaseStudy[] = [
         'Every Page · Navigation Was Hidden and the Header Was Noisy',
         {
           issue:
-            'Pages were hidden in a side drawer. The header held four buttons in four colours, and the title repeated itself: “OMSG Document Management Service: OMSG DMS: Home”. The signed-in email floated below the header.',
+            'The page links were hidden in a side drawer behind the ☰ icon. The header had four buttons in three colours (Administration, ID, My profile, Sign-out), and the title said the app’s name twice: “OMSG Document Management Service: OMSG DMS: Home”. The signed-in email sat on its own below the header.',
           changed:
-            'Navigation moved into the header as Home, Administration and Account menus. The current section is underlined and the page title sits next to the logo. Each role in the menu has a one-line description, such as “Restricted to assigned types”.',
-          why: 'People see where they are and what their role allows without opening anything.',
+            'The links moved into the header as three menus: Home, Administration and Account (ID, Profile, Log out). The section you are in is underlined, the page name sits once next to the logo, and the signed-in name moved into the header. In the Administration menu, each user group has a short description, such as “Restricted to assigned types”.',
+          why: 'Every page is one click away instead of behind a drawer, people can always see which section they are in, and admins can tell the three user groups apart before opening one.',
         },
-        ['Pages live in a hamburger drawer.', 'Menus in the header, with role descriptions.'],
+        ['Pages live in a hamburger drawer.', 'Menus in the header, with user-group descriptions.'],
       ),
       dtPair(
         'home',
@@ -572,25 +585,26 @@ export const caseStudies: CaseStudy[] = [
         ],
         true,
       ),
-      dtPair(
-        'upload',
-        'Documents · Uploads Looked Successful Even When They Failed',
-        {
-          issue:
-            'The upload dialog scrolled inside itself, the File field was below its fold, and the type was a plain dropdown of about 300 options. Any server response closed the dialog as if the upload had worked.',
-          changed:
-            'A compact form with File first and a searchable type picker. When an upload fails, the dialog stays open and says why. The server enforces a list of allowed file types and a 10 MB limit.',
-          why: 'Fewer steps, and people know whether their document actually arrived.',
-        },
-        ['A tall dialog; the File field is out of view.', 'A compact form with File first.'],
-        [
-          dtShot(
-            'after-upload-type-picker',
-            'New · Document type picker',
-            'A searchable picker for 300+ document types.',
-          ),
-        ],
-      ),
+      {
+        ...dtPair(
+          'upload',
+          'Documents · Uploads Looked Successful Even When They Failed',
+          {
+            issue:
+              'The upload dialog scrolled inside itself, the File field was below its fold, and the type was a plain dropdown of about 300 options. Any server response closed the dialog as if the upload had worked.',
+            changed:
+              'A compact form with File first and a searchable type picker. When an upload fails, the dialog stays open and says why. The server enforces a list of allowed file types and a 10 MB limit.',
+            why: 'Fewer steps, and people know whether their document actually arrived.',
+          },
+          ['A tall dialog; the File field is out of view.', 'A compact form with File first.'],
+        ),
+        /* One redesign shot: the form with its searchable type picker open. */
+        after: dtShot(
+          'after-upload-type-picker',
+          'Redesign · Documents · Uploads Looked Successful Even When They Failed',
+          'A compact form with File first and a searchable picker for 300+ document types.',
+        ),
+      },
       dtPair(
         'admin-home',
         'Administration · The Admin Landing Page Didn’t Explain Itself',

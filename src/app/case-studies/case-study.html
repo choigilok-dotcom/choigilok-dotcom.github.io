@@ -201,7 +201,7 @@
       <div class="card case-card">
         <div
           class="case-summary"
-          [class.case-overview]="cs.approach.length > cs.problem.length + (cs.result?.length ?? 0)"
+          [class.case-overview]="approachIsLong()"
         >
           <div class="case-col">
             <span class="kicker">The problem</span>
@@ -209,7 +209,20 @@
           </div>
           <div class="case-col">
             <span class="kicker">What I did</span>
-            <p>{{ cs.approach }}</p>
+            <div class="case-col-body">
+              <p>{{ cs.approach }}</p>
+              @if (cs.approachList; as list) {
+                <p>{{ list.intro }}</p>
+                <ul class="case-steps">
+                  @for (item of list.items; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+                @if (list.outro) {
+                  <p>{{ list.outro }}</p>
+                }
+              }
+            </div>
           </div>
           @if (cs.result) {
             <div class="case-col case-result">

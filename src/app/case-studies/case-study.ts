@@ -13,6 +13,16 @@ export class CaseStudy {
 
   private readonly index = computed(() => caseStudies.findIndex((c) => c.id === this.id()));
   protected readonly cs = computed(() => caseStudies[this.index()]);
+  /** "What I did" runs longer than the problem and the result together: the summary then uses
+   *  two columns on wide screens instead of three. */
+  protected readonly approachIsLong = computed(() => {
+    const c = this.cs();
+    const list = c.approachList;
+    const approach =
+      c.approach.length +
+      (list ? list.intro.length + list.items.join('').length + (list.outro?.length ?? 0) : 0);
+    return approach > c.problem.length + (c.result?.length ?? 0);
+  });
 
   /* ---------- Prototype tabs ---------- */
 
